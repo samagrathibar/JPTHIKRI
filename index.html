@@ -1479,12 +1479,6 @@ body.nic-high-contrast .dept-tab-btn.active { background:#ff0 !important; color:
 }
 .top-location { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:.72rem; color:#cbd5e1; }
 .top-location a { color:#38bdf8; text-decoration:none; font-weight:700; }
-#gigw-a11y-bar button {
-  min-height:34px; padding:4px 9px; border:1px solid rgba(255,255,255,.25);
-  background:rgba(255,255,255,.10); color:#f8fafc; border-radius:3px;
-  font-size:.72rem; font-weight:700; cursor:pointer;
-}
-#gigw-a11y-bar button:hover { background:rgba(255,255,255,.22); }
 .lang-label { font-size:.72rem; color:#cbd5e1; }
 .header-identity { font-size:.76rem !important; opacity:.95 !important; max-width:900px; margin:0 auto; }
 .header-helpline { font-size:.72rem !important; opacity:.9 !important; margin-top:4px; }
@@ -1553,7 +1547,6 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
 
 @media (max-width:768px) {
   .top-location { width:100%; }
-  #gigw-a11y-bar button { min-height:44px; padding:6px 9px; }
   .footer-bottom-row { grid-template-columns:1fr auto; gap:4px; }
   .footer-bottom-spacer { display:none; }
   .footer-bottom-row .hits-bar { justify-self:start; }
@@ -1569,9 +1562,189 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
   .quick-links-section { display:none !important; }
 }
 
+
+        /* What's New: one update scrolls fully, then the next one starts */
+        .whats-new-ticker { display:flex; align-items:center; gap:6px;
+          margin:6px 0 10px; padding:5px 8px; border-radius:6px;
+          background:linear-gradient(90deg,#eff6ff,#f8fbff); border:1px solid #bfdbfe;
+          color:#1e3a8a; font-size:0.76rem; line-height:1.35; overflow:hidden; }
+        .whats-new-ticker .wn-dot { width:7px; height:7px; border-radius:50%; background:#16a34a;
+          flex-shrink:0; animation:wnPulse 1.8s infinite; }
+        .whats-new-ticker .wn-label { font-weight:700; white-space:nowrap; color:#0f3d80; }
+        .whats-new-ticker .wn-viewport { position:relative; flex:1; min-width:0;
+          overflow:hidden; height:1.5em; white-space:nowrap; }
+        .whats-new-ticker .wn-text { position:absolute; left:0; top:0; white-space:nowrap;
+          font-weight:600; will-change:transform; }
+        .whats-new-ticker .wn-text.scrolling {
+          animation:wnTickerScroll 8s linear forwards;
+        }
+        .whats-new-ticker .wn-count { flex-shrink:0; font-size:.66rem; font-weight:700;
+          color:#0369a1; background:#dbeafe; padding:1px 5px; border-radius:4px; }
+        .whats-new-ticker .wn-nav { display:flex; gap:3px; flex-shrink:0; }
+        .whats-new-ticker .wn-btn { width:22px; height:22px; padding:0; line-height:1;
+          border:1px solid #93c5fd; border-radius:4px !important; background:#ffffff;
+          color:#1e3a8a; font-size:13px; font-weight:700 !important; cursor:pointer; }
+        .whats-new-ticker .wn-btn:hover { background:#dbeafe; }
+        .whats-new-ticker .wn-btn:focus-visible { outline:2px solid #0284c7; outline-offset:1px; }
+        @keyframes wnPulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+        @keyframes wnTickerScroll {
+          from { transform:translateX(var(--wn-travel, 100%)); }
+          to   { transform:translateX(-100%); }
+        }
+
+        /* Footer FAQ: opens as a front popup like the policy statements */
+        .faq-heading { font-size:0.95rem; font-weight:700; color:#0f766e; margin:0; }
+        .faq-item { border-bottom:1px solid #cbd5e1; }
+        .faq-item summary { cursor:pointer; list-style:none; position:relative;
+          padding:7px 22px 7px 0; font-size:0.8rem; font-weight:600;
+          color:#1e293b; line-height:1.35; }
+        .faq-item summary::-webkit-details-marker { display:none; }
+        .faq-item summary::after { content:'\25be'; position:absolute; right:4px; top:6px;
+          color:#0284c7; font-size:.8rem; }
+        .faq-item[open] summary::after { content:'\25b4'; }
+        .faq-item summary:hover { color:#0284c7; }
+        .faq-answer { white-space:pre-line; padding:0 8px 8px 0; font-size:0.76rem;
+          line-height:1.55; color:#334155; }
 </style>
 <meta name="keywords" content="Janpad Panchayat Thikri, Barwani, Madhya Pradesh, Samagra 2.0, Sambal 2.0, Panchayat Darpan, e-GramSwaraj, SBM-G, Ayushman Bharat, CRS ORGI, M-Ration Mitra, MP e-District">
 <meta name="generator" content="Custom Facilitation Portal (GIGW 3.0 aligned)">
+<style id="a11y-panel-style">
+  /* Portal body styles are preserved; only widget transitions are added here. */
+  body { transition: background-color .3s, color .3s, filter .3s; }
+
+  /* 1. Floating buttons container */
+  .floating-controls {
+    position:fixed; bottom:16px; right:16px; z-index:99999;
+    display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+  }
+  .scroll-top-btn {
+    width:42px; height:42px; border-radius:50%; background-color:#1b7a43; color:#ffffff;
+    border:none; padding:0; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,.18);
+    opacity:0; visibility:hidden; transform:translateY(12px); pointer-events:none;
+    transition:opacity .25s ease, visibility .25s ease, transform .25s ease, background-color .2s ease, box-shadow .2s ease;
+  }
+  .scroll-top-btn.visible { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; }
+  .scroll-top-btn svg { width:18px; height:18px; stroke:#ffffff; stroke-width:2.2; fill:none; }
+  .scroll-top-btn.visible:hover {
+    background-color:#156336; transform:translateY(-2px); box-shadow:0 4px 10px rgba(0,0,0,.22);
+  }
+
+  /* Pill accessibility trigger: compact logo + Ctrl+F2, side text on hover/expand */
+  .a11y-trigger {
+    height:48px; min-width:48px; border-radius:999px; background-color:#1b7a43; color:#ffffff;
+    border:none; padding:0 11px; display:inline-flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow:0 3px 10px rgba(0,0,0,.18); overflow:hidden;
+    transition:padding .3s cubic-bezier(.25,.8,.25,1), background-color .2s ease, box-shadow .2s ease;
+  }
+  .a11y-trigger-logo-wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; }
+  .a11y-trigger svg { width:17px; height:17px; fill:#ffffff; margin-bottom:1px; }
+  .a11y-trigger-shortcut { font-size:9.5px; font-weight:400; letter-spacing:.1px; line-height:1.1; color:#ffffff; }
+  .a11y-trigger-side-text {
+    max-width:0; opacity:0; margin-left:0; white-space:nowrap;
+    font-size:12px; font-weight:400; letter-spacing:.15px; line-height:1; color:#ffffff;
+    transition:max-width .32s ease, opacity .25s ease, margin-left .3s ease;
+  }
+  .a11y-trigger:hover, .a11y-trigger.expanded {
+    padding:0 15px 0 12px; background-color:#156336; box-shadow:0 4px 12px rgba(0,0,0,.22);
+  }
+  .a11y-trigger:hover .a11y-trigger-side-text,
+  .a11y-trigger.expanded .a11y-trigger-side-text { max-width:135px; opacity:1; margin-left:7px; }
+
+  /* Override the portal-wide govt button rule (border-radius/font-weight/shadow are !important) */
+  .a11y-trigger, .scroll-top-btn { border-radius:999px !important; font-weight:400 !important; }
+  .a11y-trigger { box-shadow:0 3px 10px rgba(0,0,0,.18) !important; }
+  .scroll-top-btn { box-shadow:0 3px 8px rgba(0,0,0,.18) !important; }
+  .a11y-trigger:hover, .a11y-trigger.expanded,
+  .scroll-top-btn.visible:hover { box-shadow:0 4px 12px rgba(0,0,0,.22) !important; }
+  .a11y-card { border-radius:12px !important; font-weight:400 !important; box-shadow:0 2px 5px rgba(0,0,0,.03) !important; }
+  .a11y-card:hover { box-shadow:0 4px 10px rgba(0,0,0,.07) !important; }
+  .a11y-card.disabled { box-shadow:none !important; }
+  .a11y-reset-btn { border-radius:8px !important; font-weight:400 !important; }
+  .a11y-close-btn { border-radius:4px !important; font-weight:400 !important; }
+
+  /* 2. Accessibility panel */
+  .a11y-panel {
+    position:fixed; top:0; right:-420px; width:380px; max-width:100vw; height:100vh;
+    background-color:#eef1f6; z-index:100000; box-shadow:-6px 0 25px rgba(0,0,0,.18);
+    display:flex; flex-direction:column; transition:right .32s cubic-bezier(.25,.8,.25,1);
+  }
+  .a11y-panel.open { right:0; }
+  .a11y-header {
+    background-color:#1b7a43; color:#ffffff; padding:14px 18px;
+    display:flex; align-items:center; justify-content:space-between; flex-shrink:0;
+  }
+  .a11y-header-left { display:flex; align-items:center; gap:12px; }
+  .a11y-header-title { font-size:16.5px; font-weight:400; margin:0; }
+  .a11y-badge {
+    background-color:#e6c6f8; color:#1a1a1a; font-size:12px; font-weight:400;
+    padding:4px 12px; border-radius:20px; letter-spacing:.2px;
+  }
+  .a11y-close-btn {
+    background:transparent; border:none; color:#ffffff; font-size:22px; line-height:1;
+    cursor:pointer; padding:4px 6px; border-radius:4px; transition:background .2s;
+  }
+  .a11y-close-btn:hover { background:rgba(255,255,255,.15); }
+
+  /* 3. Grid and option cards (buttons styled like the reference cards) */
+  .a11y-body { padding:16px; overflow-y:auto; flex:1; }
+  .a11y-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .a11y-card {
+    appearance:none; font-family:inherit; color:inherit; background-color:#ffffff;
+    border:1.5px solid transparent; border-radius:12px; padding:16px 8px 14px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; cursor:pointer; box-shadow:0 2px 5px rgba(0,0,0,.03);
+    transition:all .2s ease; user-select:none;
+  }
+  .a11y-card:hover { transform:translateY(-2px); box-shadow:0 4px 10px rgba(0,0,0,.07); border-color:#d6c8f7; }
+  .a11y-card.active { border-color:#9b6ef3; background-color:#f8f5ff; }
+  .a11y-card.disabled { background-color:#f7f8fb; cursor:not-allowed; opacity:.55; box-shadow:none; }
+  .a11y-card.disabled:hover { transform:none; border-color:transparent; }
+  .a11y-card svg { width:26px; height:26px; margin-bottom:10px; color:#111111; }
+  .a11y-card-label { font-size:12.5px; font-weight:400; color:#222222; line-height:1.25; }
+
+  /* 4. Footer reset */
+  .a11y-footer { background-color:#ffffff; padding:14px 16px; border-top:1px solid #e2e6ee; flex-shrink:0; }
+  .a11y-reset-btn {
+    width:100%; background-color:#e4f0e8; color:#1f2933; border:none; border-radius:8px;
+    padding:12px; font-size:14px; font-weight:400; cursor:pointer; transition:background-color .2s;
+  }
+  .a11y-reset-btn:hover { background-color:#d2e7d9; }
+
+  /* 5. Functional accessibility classes */
+  body.a11y-spacing * { letter-spacing:.12em !important; word-spacing:.16em !important; }
+  body.a11y-line-height * { line-height:2 !important; }
+  body.a11y-dyslexia * { font-family:"Comic Sans MS","OpenDyslexic",Arial,sans-serif !important; }
+  body.a11y-adhd *, body.a11y-adhd *::before, body.a11y-adhd *::after {
+    animation:none !important; transition:none !important; }
+  body.a11y-dark { background-color:#121212 !important; color:#f1f1f1 !important; }
+  body.a11y-dark .view-section, body.a11y-dark .home-dept-card, body.a11y-dark .ss-card,
+  body.a11y-dark .pension-box, body.a11y-dark .pension-link-card, body.a11y-dark .marriage-box,
+  body.a11y-dark .janpad-info-box, body.a11y-dark .pension-services-box, body.a11y-dark .food-box,
+  body.a11y-dark .health-box, body.a11y-dark .samagra-services-box, body.a11y-dark .dept-title,
+  body.a11y-dark .sub-section-title, body.a11y-dark .nonofficial-notice, body.a11y-dark footer {
+    background:#1e293b !important; color:#e2e8f0 !important; border-color:#475569 !important; }
+  body.a11y-dark p, body.a11y-dark li, body.a11y-dark h1, body.a11y-dark h2,
+  body.a11y-dark h3, body.a11y-dark h4, body.a11y-dark span, body.a11y-dark td,
+  body.a11y-dark th, body.a11y-dark label { color:#e2e8f0 !important; }
+  body.a11y-dark a { color:#7dd3fc !important; }
+  body.a11y-invert { filter:invert(1) hue-rotate(180deg); }
+  body.a11y-saturation { filter:saturate(2.5); }
+  body.a11y-highlight-links a {
+    background-color:#ffeb3b !important; color:#000000 !important;
+    text-decoration:underline !important; padding:2px 4px; border-radius:3px; }
+  body.a11y-hide-images img { opacity:0 !important; visibility:hidden !important; }
+  body.a11y-pause-anim *, body.a11y-pause-anim *::before, body.a11y-pause-anim *::after {
+    animation:none !important; transition:none !important; }
+  body.a11y-big-cursor, body.a11y-big-cursor * {
+    cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24"><path fill="black" stroke="white" stroke-width="1.5" d="M4 2l16 11-7 2 4 7-3 1.5-4-7-6 4.5z"/></svg>'), auto !important; }
+
+  #adhd-guide {
+    display:none; position:fixed; left:0; width:100%; height:36px;
+    background:rgba(255,235,59,.28); border-top:2px solid #1b7a43; border-bottom:2px solid #1b7a43;
+    pointer-events:none; z-index:99998; transform:translateY(-50%); }
+  body.a11y-adhd #adhd-guide { display:block; }
+</style>
 </head>
 <body>
 
@@ -1586,12 +1759,6 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
             <span class="lang-label" data-i18n="langGroup">🌐 भाषा:</span>
             <button type="button" class="lang-btn active" id="btn-lang-hi" data-action="lang" data-lang="hi" aria-pressed="true"><span data-i18n="langHi">हिन्दी</span></button>
             <button type="button" class="lang-btn" id="btn-lang-en" data-action="lang" data-lang="en" aria-pressed="false"><span data-i18n="langEn">English</span></button>
-        </div>
-        <div id="gigw-a11y-bar" role="group" aria-label="अभिगम्यता नियंत्रण / Accessibility Controls">
-            <button type="button" data-action="font" data-step="-1" title="फ़ॉन्ट आकार घटाएं / Decrease font" aria-pressed="false">A-</button>
-            <button type="button" data-action="font" data-step="0" title="सामान्य फ़ॉन्ट आकार / Default font" aria-pressed="true">A</button>
-            <button type="button" data-action="font" data-step="1" title="फ़ॉन्ट आकार बढ़ाएं / Increase font" aria-pressed="false">A+</button>
-            <button type="button" data-action="contrast" title="उच्च कंट्रास्ट / High contrast" aria-pressed="false">◐</button>
         </div>
     </div>
     <div class="top-location">
@@ -1618,6 +1785,8 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
         <button type="button" class="dept-tab-btn" data-target="dept-6" data-i18n="nav8" role="tab" aria-selected="false" tabindex="-1" data-action="open-dept">8. म.प्र. ई-जिला (लोक सेवा) पोर्टल</button>
         <button type="button" class="dept-tab-btn" data-target="dept-3" data-i18n="nav9" role="tab" aria-selected="false" tabindex="-1" data-action="open-dept">9. महिला एवं बाल विकास विभाग</button>
         <button type="button" class="dept-tab-btn" data-target="dept-10" data-i18n="nav10" role="tab" aria-selected="false" tabindex="-1" data-action="open-dept">10. Samagra Portal 2.0</button>
+        <button type="button" class="dept-tab-btn" data-target="dept-11" data-i18n="nav11" role="tab" aria-selected="false" tabindex="-1" data-action="open-dept">11. पहचान एवं अन्य व्यक्तिगत सेवाएँ</button>
+        <button type="button" class="dept-tab-btn" data-target="dept-12" data-i18n="nav12" role="tab" aria-selected="false" tabindex="-1" data-action="open-dept">12. राजस्व विभाग (भू-संसाधन)</button>
     </div>
 </nav>
 
@@ -1636,6 +1805,15 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
             <h4>ℹ️ पोर्टल का उद्देश्य एवं महत्वपूर्ण सूचना (Disclaimer)</h4>
             <p><strong>यह कोई आधिकारिक (Official) सरकारी वेबसाइट नहीं है।</strong> इसे कार्यालय जनपद पंचायत ठीकरी, जिला बड़वानी के अंतर्गत दैनिक कार्यकुशलता और सुगमता हेतु तैयार किया गया है, ताकि सभी शासकीय पोर्टल, PDF आवेदन पत्र एवं विभागीय निर्देश एक ही स्थान पर सुगमता से उपलब्ध हो सकें।</p>
         </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
+        </div>
 
         <details class="services-index">
             <summary data-i18n="servicesTitle">📋 उपलब्ध सेवाओं की सूची (Services Index)</summary>
@@ -1650,6 +1828,8 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
                 <li><button type="button" data-action="open-dept" data-target="dept-6">म.प्र. ई-जिला (लोक सेवा)</button> — आय/निवास/जाति प्रमाण पत्र, आवेदन स्थिति, डिजिटल प्रमाण पत्र।</li>
                 <li><button type="button" data-action="open-dept" data-target="dept-3">महिला एवं बाल विकास</button> — लाड़ली बहना योजना, पात्रता, किस्त स्थिति।</li>
                 <li><button type="button" data-action="open-dept" data-target="dept-10">Samagra Portal 2.0</button> — वेब होम, डिवाइस पंजीकरण यूटिलिटी और मैनुअल।</li>
+                <li><button type="button" data-action="open-dept" data-target="dept-11">पहचान एवं अन्य व्यक्तिगत सेवाएँ</button> — myAadhaar/eAadhaar, VID, DBT/BASE, PAN, वोटर, GeM व आधार ऐप्स।</li>
+                <li><button type="button" data-action="open-dept" data-target="dept-12">राजस्व विभाग (भू-संसाधन)</button> — MP Bhulekh, खसरा/खाता विवरण, RCMS, न्यायालय प्रकरण व लेन-देन।</li>
             </ol>
         </details>
 
@@ -1934,6 +2114,35 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
                 </div>
                 <button type="button" class="btn-open-dept" data-action="open-dept" data-target="dept-10">Samagra Portal 2.0 खोलें »</button>
             </div>
+
+            <!-- 11. पहचान एवं अन्य व्यक्तिगत सेवाएँ -->
+            <div class="home-dept-card" style="border-top-color: #4f46e5;">
+                <div>
+                    <h4>11. 🪪 पहचान एवं अन्य व्यक्तिगत सेवाएँ</h4>
+                    <p>myAadhaar लॉगिन, eAadhaar डाउनलोड, VID, DBT/BASE, PAN/e-PAN, वोटर कार्ड, डिजिलॉकर, GeM व आधार ऐप्स।</p>
+                    <div class="home-dept-tags">
+                        <span class="home-dept-tag">myAadhaar</span>
+                        <span class="home-dept-tag">PAN / e-PAN</span>
+                        <span class="home-dept-tag">DigiLocker</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-open-dept" data-action="open-dept" data-target="dept-11">पहचान एवं सेवाएँ खोलें »</button>
+            </div>
+
+            <!-- 12. राजस्व विभाग -->
+            <div class="home-dept-card" style="border-top-color: #64748b;">
+                <div>
+                    <h4>12. 🏛️ राजस्व विभाग (भू-संसाधन)</h4>
+                    <p>MP Bhulekh / भू-संसाधन प्रबंधन पोर्टल — भूखंड विवरण, आबादी अधिकार, स्कैन दस्तावेज़, RCMS आदेश, न्यायालय प्रकरण व ट्रांज़ैक्शन विवरण।</p>
+                    <div class="home-dept-tags">
+                        <span class="home-dept-tag">MP Bhulekh</span>
+                        <span class="home-dept-tag">खसरा / खाता</span>
+                        <span class="home-dept-tag">RCMS</span>
+                        <span class="home-dept-tag">रिकॉर्ड रूम</span>
+                    </div>
+                </div>
+                <button type="button" class="btn-open-dept" data-action="open-dept" data-target="dept-12">राजस्व विभाग खोलें »</button>
+            </div>
         </div>
     </div>
 
@@ -1944,6 +2153,15 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
         <div class="nonofficial-notice" role="note" aria-label="महत्वपूर्ण सूचना">
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
+        </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
         </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#1e3a8a;">🛡️ विभाग 1: सामाजिक न्याय एवं दिव्यांगजन सशक्तिकरण विभाग</span>
@@ -2264,6 +2482,51 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
                 <span class="badge-amt">पेंशन हितग्राही सूचना</span><a href="Pension_Death_Formate.pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf" title="(Size: 19.5 KB, Format: PDF, Last Updated: 28-11-2026)">📄 Pension Death Formate<span class="pdf-size-meta" style="font-size:0.68rem;font-weight:600;opacity:0.95;margin-left:3px;"> [PDF | 19.5 KB | 28-11-2026]</span></a>
             </div>
         </div>
+        <div class="sub-section-title">♿ UDID कार्ड — दिव्यांग प्रमाणपत्र / पहचान कार्ड (Quick Links)</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>SWAVLAMBAN CARD पोर्टल — UDID / दिव्यांग पहचान कार्ड</h4>
+                    <p><strong>पात्रता:</strong> 40% या उससे अधिक विकलांगता वाले, म.प्र. के निवासी दिव्यांगजन।</p>
+                    <p><strong>दस्तावेज:</strong> आधार संख्या, निवास प्रमाण, फोटो व चिकित्सा प्रमाणपत्र (UDID फॉर्म में निर्धारित)।</p>
+                    <p><strong>प्रक्रिया:</strong> swavlambancard.gov.in पर नया UDID आवेदन भरें → दस्तावेज़ अपलोड → चिकित्सा सत्यापन → UDID कार्ड जारी।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">दिव्यांग पोर्टल</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://swavlambancard.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 पोर्टल खोलें »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>नया UDID आवेदन — Quick Link</h4>
+                    <p><strong>पात्रता:</strong> जिनका अभी UDID पंजीयन नहीं हुआ है या नया आवेदन करना है।</p>
+                    <p><strong>दस्तावेज:</strong> आधार, चिकित्सा प्रमाणपत्र, फोटो व निवास प्रमाण।</p>
+                    <p><strong>प्रक्रिया:</strong> Apply for UDID खोलें → फॉर्म भरें → दस्तावेज़ अपलोड → आवेदन संख्या प्राप्त करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">नया आवेदन</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://swavlambancard.gov.in/Applyforudid" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>UDID आवेदन की स्थिति — Quick Link</h4>
+                    <p><strong>पात्रता:</strong> UDID हेतु आवेदन दर्ज कर चुके व्यक्ति।</p>
+                    <p><strong>दस्तावेज:</strong> आवेदन संख्या / रेफरेंस नंबर व मोबाइल नंबर।</p>
+                    <p><strong>प्रक्रिया:</strong> Track Your Application खोलें → आवेदन संख्या दर्ज करें → वर्तमान स्थिति देखें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">स्थिति जानें</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://swavlambancard.gov.in/track-your-application" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
 
@@ -2279,12 +2542,22 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
         </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
+        </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#15803d;">🏡 विभाग 2: पंचायत एवं ग्रामीण विकास विभाग</span>
             <button type="button" class="btn-back-home" data-action="open-dept" data-target="home-view">⬅️ होम पर वापस जाएं</button>
         </div>
 
         <div class="dept-title" style="border-bottom-color: #16a34a; color: #15803d;">🏡 विभाग 2: पंचायत एवं ग्रामीण विकास विभाग (Panchayat &amp; Rural Development)</div>
+
 
         <!-- 1. स्वच्छ भारत मिशन (ग्रामीण) [SBM-G Phase II] -->
         <div class="sub-section-title">🚽 स्वच्छ भारत मिशन (ग्रामीण) [SBM-G Phase II] - IHHL, पेमेंट डिमांड व mSBM ऐप</div>
@@ -2520,6 +2793,26 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
                 <p style="font-size:0.76rem;color:#475569;">भुगतान के तुरंत बाद डिजिटल मुद्रांकित रसीद डाउनलोड करें व वास्तविक समय में आवेदन स्थिति ट्रैक करें।</p>
             </div>
         </div>
+
+        <div class="sub-section-title">🏛️ लोकल गवर्नमेंट डायरेक्टरी — ग्राम पंचायत / जनपद / जिला कोड एवं विवरण</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>Local Government Directory (LGD) — पंचायती राज संस्थाओं की आधिकारिक सूची</h4>
+                    <p><strong>पात्रता:</strong> ग्राम पंचायत, जनपद पंचायत व जिला परिषद के कोड/नाम/पदाधिकारी विवरण की जानकारी चाहने वाले नागरिक या अधिकारी।</p>
+                    <p><strong>दस्तावेज:</strong> राज्य/जिला/विकासखंड का नाम या LGD कोड।</p>
+                    <p><strong>प्रक्रिया:</strong> lgdirectory.gov.in खोलें → राज्य/जिला चुनें → ग्राम पंचायत/जनपद/जिला कोड एवं विवरण देखें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">पंचायत कोड डायरेक्टरी</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://lgdirectory.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
     </div>
 
 
@@ -2531,12 +2824,83 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
         </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
+        </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#be185d;">👩 विभाग 3: महिला एवं बाल विकास विभाग</span>
             <button type="button" class="btn-back-home" data-action="open-dept" data-target="home-view">⬅️ होम पर वापस जाएं</button>
         </div>
 
         <div class="dept-title" style="border-bottom-color: #db2777; color: #be185d;">👩 विभाग 3: महिला एवं बाल विकास विभाग (Women &amp; Child Development)</div>
+
+
+        <div class="sub-section-title">💃 मुख्यमंत्री लाड़ली लक्ष्मी योजना — Quick Links (Full URL)</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>मुख्य पोर्टल — लाड़ली लक्ष्मी योजना</h4>
+                    <p><strong>पात्रता:</strong> बालिका का जन्म 1 जनवरी 2006 या उसके बाद; माता-पिता म.प्र. के मूल निवासी, आयकरदाता न हों, परिवार में अधिकतम दो संतान, आंगनवाड़ी में पंजीयन।</p>
+                    <p><strong>लाभ:</strong> कक्षा 6वीं ₹2,000 · 9वीं ₹4,000 · 11वीं/12वीं ₹6,000 · स्नातक/व्यावसायिक ₹25,000 · 21 वर्ष पूर्ण होने पर ₹1,00,000; कुल आश्वासन प्रमाण पत्र ₹1,43,000।</p>
+                    <p><strong>दस्तावेज:</strong> जन्म प्रमाण पत्र, माता-पिता के साथ फोटो, मूल निवासी प्रमाण/राशन कार्ड, मतदाता पहचान पत्र (जहाँ लागू), टीकाकरण कार्ड, समग्र आईडी (बालिका व परिवार), द्वितीय संतान में परिवार नियोजन प्रमाण।</p>
+                    <p><strong>प्रक्रिया:</strong> मुख्य पोर्टल पर योजना विवरण, पात्रता व हितग्राही सेवाएँ देखें; आवेदन/स्थिति नीचे दिए Quick Links से करें।</p>
+                </div>
+                <div class="card-footer">
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://ladlilaxmi.mp.gov.in/llyhome.aspx" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 मुख्य पोर्टल »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>नवीन आवेदन / पंजीयन</h4>
+                    <p><strong>पात्रता:</strong> योजना की शर्तें पूरी करने वाली नया पंजीयन करवाने वाली महिलाएँ।</p>
+                    <p><strong>दस्तावेज:</strong> आधार, समग्र ID, बैंक विवरण व आय/निवास प्रमाण।</p>
+                    <p><strong>प्रक्रिया:</strong> Rules/Application पेज खोलें → योजना नियम पढ़ें → ऑनलाइन आवेदन भरें व पावती रखें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">नवीन आवेदन</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://ladlilaxmi.mp.gov.in/Application/Public/Rules.aspx" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>लाड़ली लक्ष्मी प्रमाण-पत्र देखें</h4>
+                    <p><strong>पात्रता:</strong> योजना में पंजीकृत व स्वीकृत हितग्राही।</p>
+                    <p><strong>दस्तावेज:</strong> आवेदन/हितग्राही संख्या या आधार संख्या।</p>
+                    <p><strong>प्रक्रिया:</strong> View Certificate Details खोलें → विवरण दर्ज करें → प्रमाण-पत्र देखें/डाउनलोड करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">प्रमाण-पत्र</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://ladlilaxmi.mp.gov.in/Application/Public/View_Certificatedetails.aspx" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>करियर मार्गदर्शिका (Career Margdarshan)</h4>
+                    <p><strong>पात्रता:</strong> लाड़ली लक्ष्मी योजना की हितग्राही महिलाएँ व आवेदक।</p>
+                    <p><strong>दस्तावेज:</strong> हितग्राही/आवेदन संख्या।</p>
+                    <p><strong>प्रक्रिया:</strong> Career Margdarshan पेज खोलें → उपलब्ध मार्गदर्शन विकल्प देखें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">मार्गदर्शन</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://ladlilaxmi.mp.gov.in/CareerMargdarshan.aspx" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
 
         <div class="sub-section-title">🌸 मुख्यमंत्री लाड़ली बहना योजना - मुख्य पोर्टल, आवेदन स्थिति, पात्रता एवं आवश्यक दस्तावेज</div>
         <div class="wcd-box">
@@ -2618,6 +2982,15 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
         <div class="nonofficial-notice" role="note" aria-label="महत्वपूर्ण सूचना">
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
+        </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
         </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#b45309;">👷 विभाग 4: श्रम विभाग एवं संबल 2.0</span>
@@ -2806,6 +3179,55 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
         <div class="collapsible-controls">
             <button type="button" class="btn-toggle-more" data-action="toggle-more" data-grid="labour-7-grid" data-label-hi="शेष 4 श्रम/कर्मकार योजनाएं देखें (4 से 7) ▾" data-label-en="View remaining 4 labour/worker schemes (4 to 7) ▾">शेष 4 श्रम/कर्मकार योजनाएं देखें (4 से 7) ▾</button>
         </div>
+        <div class="sub-section-title">🧾 ई-श्रम (e-Shram) पोर्टल — पंजीयन, कार्ड व प्रोफाइल सेवाएँ</div>
+        <div class="pension-list-grid">
+            <div class="pension-box labour-box">
+                <div>
+                    <h4>1. ई-श्रम पंजीयन, UAN एवं कार्ड डाउनलोड</h4>
+                    <p>सेवाएँ: पंजीयन, UAN/कार्ड डाउनलोड, आधार/व्यक्तिगत जानकारी, मोबाइल नंबर व व्यवसाय/कार्य विवरण अपडेट।</p>
+                    <p>पात्रता: असंगठित क्षेत्र के 16–59 वर्ष के श्रमिक। दस्तावेज: आधार, मोबाइल, फोटो, व्यवसाय व बैंक विवरण।</p>
+                    <p>प्रक्रिया: register.eshram.gov.in पर OTP से पंजीयन → UAN/कार्ड डाउनलोड → ऑनलाइन प्रोफाइल अपडेट।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt badge-labour">UAN कार्ड</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://register.eshram.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box labour-box">
+                <div>
+                    <h4>2. ई-श्रम कार्ड धारक लॉगिन (UAN Login)</h4>
+                    <p><strong>पात्रता:</strong> ई-श्रम पर पंजीकृत व UAN प्राप्त श्रमिक।</p>
+                    <p><strong>दस्तावेज:</strong> UAN/आधार संख्या व पंजीकृत मोबाइल पर OTP।</p>
+                    <p><strong>प्रक्रिया:</strong> UAN Login खोलें → UAN/आधार दर्ज करें → OTP से लॉगिन → कार्ड व विवरण देखें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt badge-labour">UAN लॉगिन</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://register.eshram.gov.in/#/user/uan-login" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-section-title">🔎 म.प्र. आधिकारिक रोजगार पोर्टल (MP Rojgar) — पंजीयन, लॉगिन, अपडेट व नवीनीकरण</div>
+        <div class="ss-grid">
+            <div class="ss-card" style="border-top-color: #d97706;">
+                <div>
+                    <h3>मध्यप्रदेश रोजगार पोर्टल — एकल स्थान पर सभी सेवाएँ</h3>
+                    <p><strong>पात्रता:</strong> बेरोजगार/रोजगार चाहने वाले, नई नौकरी या पंजीयन नवीनीकरण चाहने वाले नागरिक।</p>
+                    <p><strong>दस्तावेज:</strong> आधार, शिक्षा/कौशल प्रमाणपत्र, निवास प्रमाण, फोटो व मोबाइल नंबर।</p>
+                    <p><strong>प्रक्रिया:</strong> पोर्टल पर नया पंजीयन करें → लॉगिन करें → प्रोफाइल अपडेट/नवीनीकरण करें → रोजगार आवेदन देखें।</p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 5px; margin-top: 6px;">
+                    <a href="https://mprojgar.gov.in/" target="_blank" rel="noopener noreferrer" class="ss-btn" style="background-color: #d97706;">🌐 आधिकारिक रोजगार पोर्टल »</a>
+                    <a href="https://mprojgar.gov.in/signup/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 नया रोजगार पंजीयन »</a>
+                    <a href="https://mprojgar.gov.in/login/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 रोजगार पोर्टल लॉगिन / पंजीयन अपडेट / नवीनीकरण »</a>
+                    <a href="https://mprojgar.gov.in/assets/pdf/ListofEmploymentOffices310124.pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf">📄 जिला रोजगार कार्यालय सूची (PDF) »</a>
+                </div>
+            </div>
+        </div>
     </div>
 
 
@@ -2816,6 +3238,15 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
         <div class="nonofficial-notice" role="note" aria-label="महत्वपूर्ण सूचना">
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
+        </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
         </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#15803d;">📊 विभाग 5: जिला योजना एवं सांख्यिकी विभाग</span>
@@ -2993,6 +3424,15 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
         </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
+        </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#0369a1;">🖥️ विभाग 6: म.प्र. ई-जिला (लोक सेवा) पोर्टल</span>
             <button type="button" class="btn-back-home" data-action="open-dept" data-target="home-view">⬅️ होम पर वापस जाएं</button>
@@ -3036,6 +3476,15 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
         <div class="nonofficial-notice" role="note" aria-label="महत्वपूर्ण सूचना">
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
+        </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
         </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#4338ca;">🆔 विभाग 7: समग्र सामाजिक सुरक्षा मिशन (Samagra Portal)</span>
@@ -3311,6 +3760,15 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
         </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
+        </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#c2410c;">🌾 विभाग 8: खाद्य, नागरिक आपूर्ति एवं उपभोक्ता संरक्षण विभाग</span>
             <button type="button" class="btn-back-home" data-action="open-dept" data-target="home-view">⬅️ होम पर वापस जाएं</button>
@@ -3415,6 +3873,24 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
                 </div>
             </div>
         </div>
+
+        <div class="sub-section-title">🔥 प्रधानमंत्री उज्ज्वला योजना (PMUY) — LPG कनेक्शन हेतु जानकारी / आवेदन</div>
+        <div class="pension-list-grid">
+            <div class="pension-box food-box">
+                <div>
+                    <h4>PMUY — गरीब परिवारों को LPG कनेक्शन व सब्सिडी</h4>
+                    <p><strong>पात्रता:</strong> BPL/अंत्योदय/प्राथमिकता परिवार, SC/ST, वनवासी व चौपाया-मुक्त परिवार (SECC 2011 व डीबीटीली सूची के अनुसार)।</p>
+                    <p><strong>दस्तावेज:</strong> आधार संख्या, राशन कार्ड/पहचान प्रमाण, निवास प्रमाण व बैंक/DBT विवरण।</p>
+                    <p><strong>प्रक्रिया:</strong> pmuy.gov.in पर योजना व पात्रता देखें → निकटतम LPG वितरक/CSC से आवेदन करें → कनेक्शन व सब्सिडी DBT से प्राप्त करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt badge-food">LPG सब्सिडी</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://pmuy.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
 
@@ -3425,6 +3901,15 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
         <div class="nonofficial-notice" role="note" aria-label="महत्वपूर्ण सूचना">
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
+        </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
         </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#0e7490;">🏥 विभाग 9: लोक स्वास्थ्य एवं परिवार कल्याण विभाग</span>
@@ -3494,6 +3979,52 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
                 <span style="font-size: 0.74rem; color: #0e7490; font-weight: 600;">नोट: आधार कार्ड एवं समग्र आईडी में नाम व जन्मतिथि समान होना अनिवार्य है।</span>
             </div>
         </div>
+
+        <div class="sub-section-title">🆔 ABHA — आधार/ड्राइविंग लाइसेंस से आयुष्मान भारत हेल्थ ID</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>1. आधार से ABHA नंबर बनाएँ</h4>
+                    <p><strong>पात्रता:</strong> आधार संख्या व पंजीकृत मोबाइल वाले भारतीय निवासी (14 वर्ष+ या अभिभावक सहित)।</p>
+                    <p><strong>दस्तावेज:</strong> आधार संख्या, मोबाइल OTP व फोटो/ईमेल (वैकल्पिक)।</p>
+                    <p><strong>प्रक्रिया:</strong> ABHA Register with Aadhaar खोलें → OTP सत्यापित करें → ABHA NUMBER प्राप्त करें व ABHA कार्ड डाउनलोड करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt badge-health">ABHA ID</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://abha.abdm.gov.in/abha/v3/register/aadhaar" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>2. ड्राइविंग लाइसेंस से ABHA नंबर बनाएँ</h4>
+                    <p><strong>पात्रता:</strong> वैध ड्राइविंग लाइसेंस वाले नागरिक जिनके पास आधार-OTP विकल्प उपलब्ध नहीं है।</p>
+                    <p><strong>दस्तावेज:</strong> ड्राइविंग लाइसेंस संख्या, जन्म तिथि व मोबाइल नंबर।</p>
+                    <p><strong>प्रक्रिया:</strong> Register with Driving Licence खोलें → विवरण भरें → सत्यापन → ABHA नंबर प्राप्त करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt badge-health">DL आधारित</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://abha.abdm.gov.in/abha/v3/register/driving-licence" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>3. अपने ABHA खाते में लॉगिन करें</h4>
+                    <p><strong>पात्रता:</strong> पहले से ABHA नंबर प्राप्त हितग्राही।</p>
+                    <p><strong>दस्तावेज:</strong> ABHA नंबर व पंजीकृत मोबाइल/OTP या FACES/QR।</p>
+                    <p><strong>प्रक्रिया:</strong> ABHA Login खोलें → ABHA/मोबाइल दर्ज करें → OTP से प्रवेश → स्वास्थ्य रिकॉर्ड देखें/साझा करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt badge-health">ABHA लॉगिन</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://abha.abdm.gov.in/abha/v3/login" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
 
@@ -3504,6 +4035,15 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
         <div class="nonofficial-notice" role="note" aria-label="महत्वपूर्ण सूचना">
             <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
             नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
+        </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
         </div>
         <div class="dept-topbar-action">
             <span style="font-weight:700;color:#16325c;">🚀 विभाग 10: Samagra Portal 2.0</span>
@@ -3527,6 +4067,381 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
                     <a href="https://github.com/samagrathibar/JPTHIKRI/releases/download/v1.0.0/MachineApk.zip" target="_blank" rel="noopener noreferrer" class="btn-portal-link" style="text-align: center; background-color: #0f766e; padding: 6px 10px;">⚙️ डिवाइस पंजीकरण हेतु Utility Download » (41.3 MB)</a>
                 </div>
             </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================================== -->
+    <!-- पहचान एवं अन्य व्यक्तिगत सेवाएँ (Identity & Personal Services)  -->
+    <!-- ============================================================== -->
+    <div id="dept-11" class="view-section">
+        <div class="nonofficial-notice" role="note" aria-label="महत्वपूर्ण सूचना">
+            <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
+            नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
+        </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
+        </div>
+        <div class="dept-topbar-action">
+            <span style="font-weight:700;color:#4338ca;">🪪 पहचान एवं अन्य व्यक्तिगत सेवाएँ</span>
+            <button type="button" class="btn-back-home" data-action="open-dept" data-target="home-view">⬅️ होम पर वापस जाएं</button>
+        </div>
+
+        <div class="dept-title" style="border-bottom-color: #4f46e5; color: #4338ca;">🪪 पहचान एवं अन्य व्यक्तिगत सेवाएँ (Identity &amp; Personal Services)</div>
+
+        <div class="sub-section-title">🔐 Welcome to myAadhaar — Login with Aadhaar and OTP तथा eAadhaar Download</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>1. 👆 myAadhaar लॉगिन — आधार, OTP/बायोमेट्रिक से प्रवेश</h4>
+                    <p>पात्रता: पंजीकृत मोबाइल से लिंक आधार संख्या या 16 अंकीय VID वाले निवासी।</p>
+                    <p>दस्तावेज: आधार संख्या/VID और पंजीकृत मोबाइल पर प्राप्त OTP।</p>
+                    <p>प्रक्रिया: Welcome to myAadhaar पेज पर Login चुनें → आधार/VID दर्ज करें → OTP सत्यापित करें → सेवा चुनें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">आधार लॉगिन</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://myaadhaar.uidai.gov.in/en_IN" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 myAadhaar Login »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>2. eAadhaar डाउनलोड</h4>
+                    <p>पात्रता: आधारधारक जिसका मोबाइल नंबर आधार से लिंक हो अथवा EID/UID जानकारी उपलब्ध हो।</p>
+                    <p>दस्तावेज: आधार संख्या/VID एवं OTP; EID से खोज पर जन्म तिथि/OTP।</p>
+                    <p>प्रक्रिया: Download Aadhaar चुनें → आधार/VID दर्ज करें → OTP सत्यापित करें → पासवर्ड (जन्म वर्ष) देकर PDF डाउनलोड करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">डिजिटल हस्ताक्षरित PDF</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank" rel="noopener noreferrer" class="btn-portal-link">⬇️ eAadhaar Download »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>3. आधार संख्या / EID / SID पता करें</h4>
+                    <p>पात्रता: जिन्हें अपनी आधार संख्या, एनरोलमेंट ID (EID) या सेवा ID (SID) जाननी हो।</p>
+                    <p>दस्तावेज: पंजीकृत मोबाइल पर OTP तथा EID/SID खोज के लिए आवश्यक विवरण।</p>
+                    <p>प्रक्रिया: Retrieve Aadhaar सेवा चुनें → विवरण भरें → OTP सत्यापित करें → संख्या/ID देखें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">आधार खोज</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://myaadhaar.uidai.gov.in/retrieve-eid-uid/en" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>4. ईमेल / मोबाइल नंबर सत्यापित करें</h4>
+                    <p>पात्रता: आधार रिकॉर्ड में दर्ज ईमेल या मोबाइल नंबर सत्यापित करवाने वाले आधारधारक।</p>
+                    <p>दस्तावेज: आधार संख्या/VID और पंजीकृत मोबाइल पर OTP।</p>
+                    <p>प्रक्रिया: Verify Email/Mobile चुनें → आधार विवरण भरें → OTP से सत्यापन पूरा करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">संपर्क सत्यापन</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://myaadhaar.uidai.gov.in/verify-email-mobile/en" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Quick Link »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>6. VID जेनरेटर — 16 अंकीय वर्चुअल ID</h4>
+                    <p>पात्रता: आधार संख्या साझा किए बिना सेवा लेना चाहने वाला आधारधारक।</p>
+                    <p>दस्तावेज: आधार संख्या और पंजीकृत मोबाइल पर OTP।</p>
+                    <p>प्रक्रिया: Generate/Retrieve VID चुनें → OTP सत्यापित करें → VID प्राप्त करें; समय सीमा समाप्त होने पर नया VID बनाएँ।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">16 अंकीय VID</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://myaadhaar.uidai.gov.in/genericGenerateOrRetriveVID/en" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 VID Generator »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>7. आधार लॉक / अनलॉक</h4>
+                    <p>पात्रता: अपने आधार बायोमेट्रिक उपयोग को अस्थायी रूप से रोकना/शुरू करना चाहने वाले आधारधारक।</p>
+                    <p>दस्तावेज: आधार संख्या/VID और पंजीकृत मोबाइल पर OTP।</p>
+                    <p>प्रक्रिया: Lock/Unlock Aadhaar चुनें → OTP सत्यापित करें → लॉक या अनलॉक का विकल्प चुनें। सेवा सावधानीपूर्वक उपयोग करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">अस्थायी लॉक</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://myaadhaar.uidai.gov.in/lock-unlock-aadhaar/en" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Lock / Unlock »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>8. बैंक सीडिंग स्थिति (BASE / DBT)</h4>
+                    <p>पात्रता: DBT/सब्सिडी लाभ प्राप्त करने वाले तथा आधार को बैंक खाते से लिंक करना चाहने वाले नागरिक।</p>
+                    <p>दस्तावेज: आधार संख्या/VID, बैंक खाता संख्या/IFSC और पंजीकृत मोबाइल पर OTP।</p>
+                    <p>प्रक्रिया: NPCI BASE/DBT पोर्टल पर खाते की सीडिंग स्थिति जांचें; लिंक न होने पर बैंक शाखा/नेटबैंकिंग से Aadhaar seeding करवाएँ।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">DBT सीडिंग</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://tathya.uidai.gov.in/access/login?role=resident" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Seeding Status »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>9. एनरोलमेंट / अपडेट अनुरोध की स्थिति</h4>
+                    <p>पात्रता: आधार नया एनरोलमेंट या डेटा अपडेट हेतु आवेदन दर्ज कर चुके नागरिक।</p>
+                    <p>दस्तावेज: एनरोलमेंट ID (EID) / अनुरोध (SR) संख्या।</p>
+                    <p>प्रक्रिया: Check Aadhaar Status पर EID/SR दर्ज करें → अनुरोध की वर्तमान स्थिति देखें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">आवेदन ट्रैकिंग</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Check Status »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>10. NPCI BASE (Bharat Aadhaar Seeding Enabler) एवं DBT — जानकारी</h4>
+                    <p>क्या है: BASE, NPCI का ऐसा इंटरफेस है जिसके माध्यम से बैंक आधार संख्या और खाते को सुरक्षित रूप से सीड (लिंक) करते हैं, जिससे DBT लाभ सीधे खाते में पहुँचते हैं।</p>
+                    <p>पात्रता: राशन सब्सिडी, पेंशन, लाड़ली बहना/लक्ष्मी, किसान या अन्य DBT योजनाओं के लाभार्थी।</p>
+                    <p>दस्तावेज: आधार कार्ड, सक्रिय बैंक खाता (IFSC सहित) और आधार से लिंक मोबाइल नंबर।</p>
+                    <p>प्रक्रिया: बैंक/CSC पर आधार-सीडिंग करवाएँ → NPCI BASE/DBT पोर्टल पर स्थिति जानें → DBT लाभों की प्राप्ति सत्यापित करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">आधार-बैंक लिंकिंग</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://www.npci.org.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 NPCI आधिकारिक पोर्टल »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-section-title">📱 आधार सेवा — मोबाइल ऐप्स</div>
+        <div class="pension-links-grid">
+            <div class="pension-link-card">
+                <div>
+                    <h4>🔐 Welcome to myAadhaar — Login with Aadhaar and OTP</h4>
+                    <p style="font-size:0.76rem;color:#475569;">आधार/VID से लॉगिन करें तथा eAadhaar डाउनलोड करें।</p>
+                </div>
+                <div class="card-footer" style="display:flex;gap:4px;flex-wrap:wrap;">
+                    <a href="https://myaadhaar.uidai.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 myAadhaar Login »</a>
+                    <a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank" rel="noopener noreferrer" class="btn-portal-link">⬇️ eAadhaar Download »</a>
+                </div>
+            </div>
+            <div class="pension-link-card">
+                <div>
+                    <h4>AadhaarFaceRD — चेहरा प्रमाणीकरण ऐप</h4>
+                    <p style="font-size:0.76rem;color:#475569;">आधार फेस ऑथेंटिकेशन हेतु UIDAI का आधिकारिक ऐप।</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://play.google.com/store/apps/details?id=in.gov.uidai.facerd" target="_blank" rel="noopener noreferrer" class="btn-portal-link">📱 Play Store »</a>
+                </div>
+            </div>
+            <div class="pension-link-card">
+                <div>
+                    <h4>Aadhaar (Pehchaan) — UIDAI ऐप</h4>
+                    <p style="font-size:0.76rem;color:#475569;">आधार सेवाएँ, QR स्कैन व पंजीकृत मोबाइल प्रबंधन हेतु आधिकारिक ऐप।</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://play.google.com/store/apps/details?id=in.gov.uidai.pehchaan" target="_blank" rel="noopener noreferrer" class="btn-portal-link">📱 Play Store »</a>
+                </div>
+            </div>
+            <div class="pension-link-card">
+                <div>
+                    <h4>Aadhaar QR Scanner</h4>
+                    <p style="font-size:0.76rem;color:#475569;">eAadhaar/mAadhaar QR कोड स्कैन कर विवरण सत्यापित करें।</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://play.google.com/store/apps/details?id=in.net.uidai.qrcodescanner" target="_blank" rel="noopener noreferrer" class="btn-portal-link">📱 Play Store »</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-section-title">🪪 PAN एवं कर सेवाएँ — e-PAN, आधार लिंक व PAN सत्यापन</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>1. Instant PAN — नया e-PAN प्राप्त करें</h4>
+                    <p>पात्रता: DIGILOCKER खाते वाले तथा आधार e-KYC उपलब्ध Indian नागरिक (वेब पर नया PAN आवेदन)।</p>
+                    <p>दस्तावेज: DIGILOCKER लॉगिन, आधार e-KYC और सत्यापित ईमेल/मोबाइल।</p>
+                    <p>प्रक्रिया: Instant e-PAN → Digilocker consent दें → e-KYC सत्यापन → डिजिटल हस्ताक्षरित e-PAN PDF डाउनलोड।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">तुरंत e-PAN</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://eportal.incometax.gov.in/iec/foservices/#/pre-login/instant-e-pan/digilocker-consent" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Get New e-PAN »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>2. e-PAN स्थिति जांचें / डाउनलोड करें</h4>
+                    <p>पात्रता: जिनका e-PAN आवेदन लंबित है या जिनका e-PAN जारी हो चुका है।</p>
+                    <p>दस्तावेज: PAN अनुरोध संख्या / आधार संख्या और पंजीकृत मोबाइल पर OTP।</p>
+                    <p>प्रक्रिया: Check Status/Download e-PAN चुनें → विवरण भरें → स्थिति देखें या PDF डाउनलोड करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">e-PAN डाउनलोड</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://eportal.incometax.gov.in/iec/foservices/#/pre-login/instant-e-pan/checkStatusDownloadEpan" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Status / Download »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>3. आधार-PAN लिंक करें / स्थिति देखें</h4>
+                    <p>पात्रता: PAN धारक जिन्हें आधार संख्या से PAN लिंक करवाना है या लिंक स्थिति जाननी है।</p>
+                    <p>दस्तावेज: PAN संख्या, आधार संख्या, नाम व जन्म तिथि (PAN अनुसार)।</p>
+                    <p>प्रक्रिया: Link Aadhaar चुनें → PAN/आधार विवरण भरें → सत्यापन करें; स्थिति हेतु View Status खोलें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">आधार-PAN लिंक</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://eportal.incometax.gov.in/iec/foservices/#/pre-login/bl-link-aadhaar" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Link Aadhaar »</a>
+                        <a href="https://eportal.incometax.gov.in/iec/foservices/#/pre-login/link-aadhaar-status" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 View Status »</a>
+                    </div>
+                </div>
+            </div>
+            <div class="pension-box">
+                <div>
+                    <h4>4. PAN स्थिति सत्यापित करें</h4>
+                    <p>पात्रता: PAN कार्ड की वैधता/स्थिति जांचना चाहने वाला कोई भी नागरिक या संस्था।</p>
+                    <p>दस्तावेज: PAN संख्या, नाम और जन्म तिथि।</p>
+                    <p>प्रक्रिया: Verify Your PAN चुनें → PAN और विवरण दर्ज करें → स्थिति/नाम सत्यापित करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">PAN सत्यापन</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://eportal.incometax.gov.in/iec/foservices/#/pre-login/verifyYourPAN" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Verify PAN »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-section-title">🗳️ मतदाता सेवा — नया वोटर कार्ड / सुधार</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>नया वोटर कार्ड / वोटर सूची में सुधार</h4>
+                    <p>पात्रता: 18 वर्ष या उससे अधिक आयु का भारतीय नागरिक और ग्राम/वार्ड का सामान्य निवासी।</p>
+                    <p>दस्तावेज: आधार संख्या, निवास प्रमाण, जन्म तिथि प्रमाण और फोटो।</p>
+                    <p>प्रक्रिया: voters.eci.gov.in पर Form-6 (नाम जोड़ें), Form-7 (सुधार/you Move) या Form-8 (स्थानांतरण) भरें → BLO से सत्यापन → मतदाता सूची में नाम।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">Election Commission</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 voters.eci.gov.in »</a>
+                        <a href="https://electoralsearch.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Search in Electoral Roll »</a>
+                        <a href="https://voters.eci.gov.in/download-eroll" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 मतदाता सूचि डाउनलोड करें »</a>
+                        <a href="https://ceoelection.mp.gov.in/PollingStation_list.aspx" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 मतदान केन्द्रों की सूची 2025-26 »</a>
+                        <a href="https://electoralsearch.eci.gov.in/pollingstation" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 Know your Polling Station &amp; Officer »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-section-title">🗳️ SIR 2026 — मतदाता सूची शुद्धिकरण एवं अद्यतन</div>
+        <div class="pension-list-grid">
+            <div class="pension-link-card">
+                <div>
+                    <h4>मतदाता सूची को शुद्ध एवं अद्यतन करना तथा पात्र मतदाताओं के नाम जोड़ना और अपात्र या डुप्लीकेट नामों को हटाना।</h4>
+                </div>
+                <div class="card-footer" style="display:flex;gap:4px;flex-wrap:wrap;">
+                    <a href="https://voters.eci.gov.in/searchInSIR/S2UA4DPDF-JK4QWODSE" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 SIR 2026 - Search your name in last SIR E-Roll »</a>
+                    <a href="https://ceoelection.mp.gov.in/VL2003.aspx" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 अर्हता दिनांक 01.01.2003 की निर्वाचक सूची »</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-section-title">🔓 डिजिलॉकर — दस्तावेज डाउनलोड / सत्यापन</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>डिजिलॉकर — डिजिटल दस्तावेज़ लॉकर</h4>
+                    <p>पात्रता: आधार/मोबाइल से लिंक DIGILOCKER खाता वाले नागरिक।</p>
+                    <p>दस्तावेज: आधार संख्या, पंजीकृत मोबाइल व ईमेल।</p>
+                    <p>प्रक्रिया: digilocker.gov.in पर लॉगिन करें → जारीकर्ता विभाग चुनें → दस्तावेज़ प्राप्त करें व सत्यापित PDF डाउनलोड करें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">मान्य दस्तावेज़</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://digilocker.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 digilocker.gov.in »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-section-title">🛒 व्यापार पोर्टल — GeM ( Government e-Marketplace )</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>GeM — सरकारी खरीद / विक्रेता पंजीयन</h4>
+                    <p>पात्रता: सरकारी क्रय हेतु वस्तु/सेवा आपूर्ति करने वाले विक्रेता, MSME तथा सरकारी विभाग/PSU।</p>
+                    <p>दस्तावेज: GSTIN, PAN, बैंक विवरण, आधार/वोटर पहचान व वर्गीकृत उत्पाद विवरण।</p>
+                    <p>प्रक्रिया: gem.gov.in पर विक्रेता पंजीयन करें → प्रोफाइल/टेंडर देखें → बोली दर्ज करें → ऑर्डर व भुगतान।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">व्यापार पोर्टल</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://gem.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 gem.gov.in »</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- विभाग 12: राजस्व विभाग (भू-संसाधन प्रबंधन)                     -->
+    <!-- ============================================================== -->
+    <div id="dept-12" class="view-section">
+        <div class="nonofficial-notice" role="note" aria-label="महत्वपूर्ण सूचना">
+            <strong>महत्वपूर्ण सूचना:</strong> यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।
+            नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं। आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।
+        </div>
+        <div class="whats-new-ticker" data-i18n-ignore>
+            <span class="wn-dot" aria-hidden="true"></span><span class="wn-label">🆕 What's New:</span>
+            <span class="wn-viewport"><span class="wn-text">ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।</span></span>
+            <span class="wn-count" aria-hidden="true">1/7</span>
+            <span class="wn-nav">
+              <button type="button" class="wn-btn" data-wn-prev aria-label="Previous update" title="Previous update">‹</button>
+              <button type="button" class="wn-btn" data-wn-next aria-label="Next update" title="Next update">›</button>
+            </span>
+        </div>
+        <div class="dept-topbar-action">
+            <span style="font-weight:700;color:#64748b;">🏛️ विभाग 12: राजस्व विभाग (भू-संसाधन)</span>
+            <button type="button" class="btn-back-home" data-action="open-dept" data-target="home-view">⬅️ होम पर वापस जाएं</button>
+        </div>
+
+        <div class="dept-title" style="border-bottom-color: #64748b; color: #475569;">🏛️ विभाग 12: राजस्व विभाग — भू-संसाधन प्रबंधन (Revenue Department / MP Bhulekh)</div>
+
+        <div class="sub-section-title">🗺️ भू-संसाधन प्रबंधन — मुख्य पोर्टल एवं Quick Links</div>
+        <div class="pension-list-grid">
+            <div class="pension-box">
+                <div>
+                    <h4>1. भू-संसाधन प्रबंधन मुख्य पोर्टल (MP Bhulekh)</h4>
+                    <p>पात्रता: भूमि स्वामी, खातेदार, कृषक या संपत्ति संबंधी जानकारी चाहने वाला कोई भी नागरिक।</p>
+                    <p>दस्तावेज: खसरा/खाता संख्या, ग्राम/जिला का नाम व आधार/पहचान प्रमाण (जहाँ आवश्यक)।</p>
+                    <p>प्रक्रिया: पोर्टल खोलें → जिला/तेहसील/ग्राम चुनें → खसरा/खाता संख्या या नाम से रिकॉर्ड खोजें।</p>
+                </div>
+                <div class="card-footer">
+                    <span class="badge-amt">राजस्व विभाग</span>
+                    <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                        <a href="https://webgis2.mpbhulekh.gov.in/#/home" target="_blank" rel="noopener noreferrer" class="btn-portal-link">🌐 मुख्य पोर्टल खोलें »</a>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
@@ -3652,11 +4567,12 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
             <button type="button" class="footer-policy-btn" data-action="policy" data-policy="terms" data-i18n="policyTerms">उपयोग की शर्तें</button>
             <button type="button" class="footer-policy-btn" data-action="policy" data-policy="disclaimer" data-i18n="policyDisclaimer">अस्वीकरण</button>
             <button type="button" class="footer-policy-btn" data-action="policy" data-policy="a11y" data-i18n="policyA11y">अभिगम्यता कथन</button>
+            <button type="button" class="footer-policy-btn" id="faqToggle" data-action="open-modal" data-modal="modal-faq" data-i18n="faqToggle" aria-haspopup="dialog">अक्सर पूछे जाने वाले प्रश्न (FAQ)</button>
         </nav>
-        <div class="footer-bottom-row">
+                <div class="footer-bottom-row">
             <div class="footer-bottom-spacer" aria-hidden="true"></div>
             <div class="hits-bar"><span id="global-hit-counter" data-i18n-ignore aria-live="polite" aria-atomic="true">🌐 विज़िट आँकड़ा लोड हो रहा है…</span></div>
-            <p class="footer-last-updated"><span data-i18n="footerUpdated">अंतिम अपडेट</span>: <time id="last-updated-date" datetime="2026-11-24">24-11-2026</time></p>
+            <p class="footer-last-updated"><span data-i18n="footerUpdated">अंतिम अपडेट</span>: <time id="last-updated-date" datetime="2026-11-29">29-11-2026</time></p>
         </div>
     </div>
 </footer>
@@ -3665,13 +4581,203 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
 <div id="modal-policy-detail" class="policy-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="policy-detail-title" aria-hidden="true">
   <div class="policy-modal-card" tabindex="-1">
     <div class="policy-modal-header">
-      <h4 id="policy-detail-title" data-i18n-ignore>पोर्टल नीति</h4>
+      <h4 id="policy-detail-title">पोर्टल नीति</h4>
       <button type="button" class="policy-modal-close" data-action="close-modal" data-modal="modal-policy-detail" data-i18n="close">✕ बंद करें</button>
     </div>
     <div id="policy-detail-content" data-i18n-ignore></div>
   </div>
 </div>
 
+
+<div id="modal-faq" class="policy-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="faqHeading" aria-hidden="true">
+  <div class="policy-modal-card" tabindex="-1">
+    <div class="policy-modal-header">
+      <h3 class="faq-heading" id="faqHeading" data-i18n="faqToggle">अक्सर पूछे जाने वाले प्रश्न (FAQ)</h3>
+      <button type="button" class="policy-modal-close" data-action="close-modal" data-modal="modal-faq" data-i18n="close">✕ बंद करें</button>
+    </div>
+    <div class="faq-list">
+        <details class="faq-item">
+          <summary>jpthikri.online क्या है और यह किस उद्देश्य से बनाया गया है?</summary>
+          <div class="faq-answer">यह कार्यालय जनपद पंचायत ठीकरी, जिला बड़वानी (म.प्र.) से जुड़ा एक समेकित नागरिक एवं विभागीय पोर्टल (अशासकीय / सुगमकर्ता मंच) है। इसे दैनिक कार्यकुशलता और नागरिक सुविधा के लिए तैयार किया गया है, ताकि सभी शासकीय पोर्टल, PDF आवेदन पत्र और विभागीय निर्देश एक ही स्थान पर आसानी से मिल सकें।</div>
+        </details>
+        <details class="faq-item">
+          <summary>क्या यह वेबसाइट जनपद पंचायत ठीकरी की आधिकारिक (Official) सरकारी वेबसाइट है?</summary>
+          <div class="faq-answer">नहीं। पोर्टल पर स्पष्ट अस्वीकरण (Disclaimer) दिया गया है कि यह कोई आधिकारिक सरकारी वेबसाइट नहीं है, बल्कि कार्यालयीन उपयोग व जनसुविधा के लिए तैयार सुगमकर्ता मंच है।</div>
+        </details>
+        <details class="faq-item">
+          <summary>पोर्टल में भाषा और अन्य सामान्य सुविधाएँ उपलब्ध हैं?</summary>
+          <div class="faq-answer">पोर्टल में हिंदी (डिफ़ॉल्ट) और अंग्रेज़ी भाषा विकल्प, वर्तमान दिनांक व समय, नेविगेशन मेन्यू (होम एवं 10 विभाग) और Google Maps लोकेशन लिंक उपलब्ध है।</div>
+        </details>
+        <details class="faq-item">
+          <summary>जनपद पंचायत ठीकरी के भौगोलिक, प्रशासनिक और अवसंरचनात्मक आँकड़े क्या हैं?</summary>
+          <div class="faq-answer">पोर्टल के अनुसार विकासखण्ड ठीकरी का विवरण इस प्रकार है:
+जिला: बड़वानी (म.प्र.)
+विकासखण्ड का नाम: ठीकरी
+तहसील का नाम: ठीकरी / अंजड़
+विधानसभा का नाम: राजपुर
+कुल क्षेत्रफल: 581 वर्ग किमी.
+ग्राम पंचायतें: 56
+आबाद ग्राम: 91 | वीरान ग्राम: 07 | ग्राम सभाएँ: 91
+प्राथमिक शालाएँ: 222 | माध्यमिक शालाएँ: 101 | आंगनवाड़ी केंद्र: 224
+साप्ताहिक बाजार: 4
+प्रमुख फसलें: ज्वार, मक्का, कपास, गेहूँ, सोयाबीन, केला, गन्ना</div>
+        </details>
+        <details class="faq-item">
+          <summary>पोर्टल पर उल्लिखित जनप्रतिनिधि और प्रशासनिक पदाधिकारी कौन हैं?</summary>
+          <div class="faq-answer">पोर्टल के अनुसार:
+सांसद: श्री गजेन्द्रसिंह पटेल
+विधायक: श्री बाला बच्चन
+जनपद अध्यक्ष: श्री मनोहरसिंह आवास्या
+जनपद उपाध्यक्ष: श्री सुरेश धनगर
+मुख्य कार्यपालन अधिकारी (CEO): श्रीमती शचि जैन</div>
+        </details>
+        <details class="faq-item">
+          <summary>जनपद पंचायत ठीकरी कार्यालय का पता, दूरभाष क्रमांक और लोकेशन क्या है?</summary>
+          <div class="faq-answer">पता: कार्यालय जनपद पंचायत ठीकरी, ए.बी. रोड / तहसील मार्ग, ठीकरी, जिला बड़वानी (मध्यप्रदेश) — पिन कोड: 451660
+दूरभाष क्रमांक: 07284-267244
+निर्देशांक (Coordinates): 22.0706888° N, 75.394714° E (Google Maps लोकेशन लिंक भी उपलब्ध है)</div>
+        </details>
+        <details class="faq-item">
+          <summary>पोर्टल पर कौन-कौन सी प्रशासनिक और संपर्क सूचियाँ (PDF) दी गई हैं?</summary>
+          <div class="faq-answer">प्रशासनिक अभिलेख, कलस्टर एवं संपर्क सूचियाँ खंड में निम्नलिखित 5 सूचियाँ उपलब्ध हैं:
+कलस्टर एवं ग्राम पंचायतों की जानकारी (5 कलस्टर PDF)
+ग्राम पंचायतों की ग्रामों की सूची (56 पं. / 91 ग्राम PDF)
+जनपद सदस्य सूची (PDF)
+ग्राम पंचायत LGD व NIC कोड सूची (प्रारूप-1 PDF)
+सरपंच, सचिव व GRS संपर्क सूची 2026 (PDF)</div>
+        </details>
+        <details class="faq-item">
+          <summary>1. समग्र पोर्टल (Samagra Portal) और 10. Samagra Portal 2.0 में क्या-क्या सुविधाएँ हैं?</summary>
+          <div class="faq-answer">समग्र पोर्टल: समग्र नागरिक पोर्टल (samagra.gov.in), SPR लॉगिन, आधार e-KYC, आधार डी-लिंक, परिवार विभाजन, नाम/जन्मतिथि/वैवाहिक सुधार और अनुरोध ट्रैकिंग से जुड़ी सुविधाएँ।
+Samagra Portal 2.0: मध्यप्रदेश शासन समग्र सामाजिक सुरक्षा मिशन का नवीन वेब होम पोर्टल, डैशबोर्ड, परिपत्र, नागरिक सेवाएँ, समग्र वेब होम, Device Registration और PDF Utility Download।</div>
+        </details>
+        <details class="faq-item">
+          <summary>2. सामाजिक न्याय एवं दिव्यांगजन सशक्तिकरण विभाग में कौन-सी योजनाएँ व पोर्टल शामिल हैं?</summary>
+          <div class="faq-answer">इस विभाग में 12 सामाजिक सुरक्षा पेंशन योजनाएँ (होम पेज, ई-पेमेंट / DBT व समग्र पेंशन पोर्टल), पेंशन पासबुक व स्थिति ट्रैकिंग, Social Security User ID, स्पर्श पोर्टल (SPARSH — पेंशन डेटा प्रबंधन, तकनीकी सहायता, पासवर्ड रीसेट, डेटा शिफ्टिंग व मॉनिटरिंग), दिव्यांगजन UDID पंजीयन, राष्ट्रीय परिवार सहायता योजना (NFBS — 18 से 59 वर्ष आयु वर्ग के कमाऊ सदस्य की मृत्यु पर सहायता) तथा कन्या/कल्याणी (₹20,000)/निःशक्त विवाह (Vivah Portal) योजनाएँ शामिल हैं।</div>
+        </details>
+        <details class="faq-item">
+          <summary>3. श्रम विभाग एवं संबल 2.0 में किस प्रकार की सेवाएँ मिलती हैं?</summary>
+          <div class="faq-answer">इसमें मुख्यमंत्री जन कल्याण (संबल 2.0) नवीन पंजीयन, कार्ड निरस्तीकरण व अपील फॉर्म, मृत्यु/दुर्घटना/दिव्यांगता अनुग्रह सहायता तथा भवन संनिर्माण कर्मकार मंडल की योजनाओं से संबंधित सेवाएँ दी गई हैं।</div>
+        </details>
+        <details class="faq-item">
+          <summary>4. खाद्य, नागरिक आपूर्ति एवं राशन मित्र अनुभाग में क्या-क्या जानकारी है?</summary>
+          <div class="faq-answer">इसमें M-Ration Mitra पोर्टल, NFSA की 25 पात्र श्रेणियाँ, पात्रता पर्ची डुप्लिकेट डाउनलोड, जोड़े/हटाए गए सदस्यों की रिपोर्ट और e-PoS राशन वितरण (RC Details) से संबंधित विकल्प उपलब्ध हैं।</div>
+        </details>
+        <details class="faq-item">
+          <summary>5. जिला योजना एवं सांख्यिकी विभाग में कौन-सी सेवाएँ उपलब्ध हैं?</summary>
+          <div class="faq-answer">इसमें CRS ORGI जन्म-मृत्यु पंजीयन पोर्टल, जन्म-मृत्यु पंजीयन संशोधन अधिनियम 2026 (01.10.2026 से प्रभावी) से जुड़ी सक्षम प्राधिकारी तालिका, धारा 13(2) अनुज्ञा प्रारूप और विवाह पंजीयन सेवाएँ शामिल हैं।</div>
+        </details>
+        <details class="faq-item">
+          <summary>6. पंचायत एवं ग्रामीण विकास विभाग में किन पोर्टलों व कार्यों के लिंक हैं?</summary>
+          <div class="faq-answer">इसमें स्वच्छ भारत मिशन (SBM-G Phase II), e-GramSwaraj पोर्टल, MP Panchayat Darpan (Citizen, निर्माण दर्पण, EPO, Work Progress, Vendor Payment), पंचायत दर्पण त्वरित लिंक और ग्राम पंचायत नागरिक डिजिटल सेवाएँ शामिल हैं।</div>
+        </details>
+        <details class="faq-item">
+          <summary>7. लोक स्वास्थ्य एवं आयुष्मान भारत विभाग में क्या सुविधाएँ दी गई हैं?</summary>
+          <div class="faq-answer">इसमें आयुष्मान भारत (PM-JAY / निरामयम म.प्र.) के अंतर्गत ₹5 लाख तक निःशुल्क उपचार, NHA पोर्टल, ग्राम पंचायतवार पात्रता सूची और वयो वंदना (70+ वर्ष) कार्ड से जुड़े निर्देश शामिल हैं।</div>
+        </details>
+        <details class="faq-item">
+          <summary>8. म.प्र. ई-जिला (लोक सेवा) पोर्टल और 9. महिला एवं बाल विकास विभाग में क्या-क्या है?</summary>
+          <div class="faq-answer">म.प्र. ई-जिला (लोक सेवा) पोर्टल: आय, स्थानीय निवासी एवं जाति प्रमाण पत्र सेवाएँ, ई-जिला लॉगिन, आवेदन स्थिति ट्रैकिंग, डिजिटल हस्ताक्षरित प्रमाण पत्र डाउनलोड और Java Setting मैनुअल।
+महिला एवं बाल विकास विभाग: मुख्यमंत्री लाड़ली बहना योजना (₹1,500/- प्रतिमाह) का मुख्य पोर्टल, आवेदन एवं किस्त भुगतान स्थिति जाँच, पात्रता/अपात्रता नियम और आवश्यक दस्तावेज।</div>
+        </details>
+    </div>
+  </div>
+</div>
+
+
+<!-- Accessibility widget (scroll arrow + pill Ctrl+F2 trigger + side panel) -->
+  <div id="adhd-guide" aria-hidden="true"></div>
+  <div class="floating-controls" id="floatingControls">
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top" title="Scroll to top">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+      </svg>
+    </button>
+    <button type="button" class="a11y-trigger" id="a11yTrigger" aria-label="Accessibility Options (Ctrl+F2)" title="Accessibility Options (Ctrl+F2)" aria-expanded="false" aria-controls="a11yPanel">
+      <span class="a11y-trigger-logo-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="4.2" r="2.2"/>
+          <path d="M19.5 7.5c-2.5.7-5 1-7.5 1s-5-.3-7.5-1c-.6-.2-1.2.2-1.3.8-.2.6.2 1.2.8 1.3 1.8.5 3.6.8 5.4.9v4.2l-1.9 5.5c-.2.6.1 1.2.7 1.4.6.2 1.2-.1 1.4-.7L12 15.6l2.4 5.3c.2.6.8.9 1.4.7.6-.2.9-.8.7-1.4l-1.9-5.5v-4.2c1.8-.1 3.6-.4 5.4-.9.6-.2 1-.8.8-1.3-.1-.6-.7-1-1.3-.8z"/>
+        </svg>
+        <span class="a11y-trigger-shortcut">Ctrl+F2</span>
+      </span>
+      <span class="a11y-trigger-side-text">Accessibility Options</span>
+    </button>
+  </div>
+
+  <aside class="a11y-panel" id="a11yPanel" aria-hidden="true" aria-label="Accessibility options">
+    <div class="a11y-header">
+      <div class="a11y-header-left">
+        <h2 class="a11y-header-title">Accessibility options</h2>
+        <span class="a11y-badge">Ctrl+F2</span>
+      </div>
+      <button type="button" class="a11y-close-btn" id="a11yClose" aria-label="Close panel">&times;</button>
+    </div>
+    <div class="a11y-body">
+      <div class="a11y-grid">
+        <button type="button" class="a11y-card" id="btn-bigger" data-font="1" aria-label="Bigger Text">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10h7v2H7.5v7h-2v-7H3v-2zm8-4h10v2.2h-3.8V19h-2.4V8.2H11V6z"/></svg>
+          <span class="a11y-card-label">Bigger Text</span>
+        </button>
+        <button type="button" class="a11y-card" id="btn-smaller" data-font="-1" aria-label="Smaller Text">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h10v2.2H9.2V19H6.8V8.2H3V6zm11 4h7v2h-2.5v7h-2v-7H14v-2z"/></svg>
+          <span class="a11y-card-label">Smaller Text</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="spacing" aria-label="Text Spacing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13l4-9 4 9M9.2 10.5h5.6"/><path d="M4 17h16M6 15l-2 2 2 2M18 15l2 2-2 2"/></svg>
+          <span class="a11y-card-label">Text Spacing</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="lineHeight" aria-label="Line Height">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6v12M3.5 8.5L6 6l2.5 2.5M3.5 15.5L6 18l2.5-2.5"/><path d="M12 7h8M12 12h8M12 17h8"/></svg>
+          <span class="a11y-card-label">Line Height</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="dyslexia" aria-label="Dyslexia Friendly">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6h4.5c3.2 0 5.5 2.2 5.5 5.5S11.7 17 8.5 17H4V6zm2.2 2v7h2.2c2 0 3.4-1.3 3.4-3.5S10.4 8 8.4 8H6.2zm11.3 2.5V9.2c0-1.9 1.1-3.2 3.1-3.2.6 0 1.1.1 1.4.2v1.8c-.3-.1-.6-.2-1-.2-.9 0-1.3.5-1.3 1.4v1.3h2.1v1.8h-2.1V17h-2.2v-4.7H16v-1.8h1.5z"/></svg>
+          <span class="a11y-card-label">Dyslexia Friendly</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="adhd" aria-label="ADHD Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M7.5 12.5l2-2 2 3 2.5-3 2 2"/></svg>
+          <span class="a11y-card-label">ADHD Mode</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="saturation" aria-label="Saturation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C12 3.5 6 10.2 6 14.5a6 6 0 0 0 12 0c0-4.3-6-11-6-11z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5v17a6 6 0 0 0 6-6c0-4.3-6-11-6-11z" fill="currentColor"/></svg>
+          <span class="a11y-card-label">Saturation</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="dark" aria-label="Light-Dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+          <span class="a11y-card-label">Light-Dark</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="invert" aria-label="Invert Colors">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C12 4.5 6.5 10.5 6.5 14.5a5.5 5.5 0 0 0 11 0c0-4-5.5-10-5.5-10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4.5v15.5a5.5 5.5 0 0 1-5.5-5.5c0-4 5.5-10 5.5-10z" fill="currentColor"/></svg>
+          <span class="a11y-card-label">Invert Colors</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="highlightLinks" aria-label="Highlight Links">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4 4 0 0 1 0-6h3a4 4 0 0 1 0 6"/><path d="M14 11a4 4 0 0 1 0 6h-3a4 4 0 0 1 0-6"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+          <span class="a11y-card-label">Highlight Links</span>
+        </button>
+        <button type="button" class="a11y-card" id="btn-tts" aria-label="Text To Speech">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="10" x2="5" y2="14"/><line x1="8.5" y1="7" x2="8.5" y2="17"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="15.5" y1="7" x2="15.5" y2="17"/><line x1="19" y1="10" x2="19" y2="14"/></svg>
+          <span class="a11y-card-label">Text To Speech</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="bigCursor" aria-label="Cursor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11.5A6.5 6.5 0 1 0 11.5 18"/><path d="M12 12l7 2.5-3 1.2-1.2 3L12 12z" fill="currentColor"/><line x1="16" y1="16" x2="19.5" y2="19.5" stroke-width="2.3"/></svg>
+          <span class="a11y-card-label">Cursor</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="pauseAnim" aria-label="Pause Animation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/></svg>
+          <span class="a11y-card-label">Pause Animation</span>
+        </button>
+        <button type="button" class="a11y-card" data-pref="hideImages" aria-label="Hide Images">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.5 5H18a1 1 0 0 1 1 1v8.5"/><path d="M19 18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1"/><path d="M6 16l3.5-3.5 2.5 2.5"/></svg>
+          <span class="a11y-card-label">Hide Images</span>
+        </button>
+      </div>
+    </div>
+    <div class="a11y-footer">
+      <button type="button" class="a11y-reset-btn" data-reset>Reset All Settings</button>
+    </div>
+  </aside>
 <script>
 (function () {
   'use strict';
@@ -3680,7 +4786,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
    * Single configuration block. Change lastUpdated / editor here only.  *
    * ------------------------------------------------------------------ */
   var CONFIG = {
-    lastUpdated: '2026-11-24',
+    lastUpdated: '2026-11-29',
     editorHi: 'जनपद पंचायत ठीकरी — संपादक / सुगमकर्ता प्रकोष्ठ',
     editorEn: 'Janpad Panchayat Thikri — Editor / Facilitation Cell',
     counterAPIs: [
@@ -3689,6 +4795,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
     ],
     keys: {
       lang: 'jpthikri_lang', cache: 'jpthikri_global_visits_cache',
+      high: 'jpthikri_global_visits_high',
       offline: 'jpthikri_offline_visits', font: 'jpthikri_font_step',
       contrast: 'jpthikri_high_contrast'
     }
@@ -3727,6 +4834,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
       nav5: '5. जिला योजना एवं सांख्यिकी विभाग', nav6: '6. पंचायत एवं ग्रामीण विकास विभाग',
       nav7: '7. लोक स्वास्थ्य एवं आयुष्मान भारत', nav8: '8. म.प्र. ई-जिला (लोक सेवा) पोर्टल',
       nav9: '9. महिला एवं बाल विकास विभाग', nav10: '10. Samagra Portal 2.0',
+      nav11: '11. पहचान एवं अन्य व्यक्तिगत सेवाएँ', nav12: '12. राजस्व विभाग (भू-संसाधन)',
       quickTitle: '⚡ महत्वपूर्ण सेवाएँ (Quick Links)',
       ql1: 'समग्र 2.0', ql2: 'सामाजिक सुरक्षा पेंशन', ql3: 'संबल 2.0', ql4: 'राशन मित्र',
       ql5: 'e-GramSwaraj', ql6: 'पंचायत दर्पण', ql7: 'आयुष्मान भारत', ql8: 'CRS जन्म-मृत्यु',
@@ -3738,6 +4846,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
       footerOwner: 'जनपद पंचायत ठीकरी, जिला बड़वानी (म.प्र.) © 2026 — स्वतंत्र अशासकीय संदर्भ मंच',
       policyPrivacy: 'गोपनीयता नीति', policyHyperlink: 'हाइपरलिंकिंग नीति', policyTerms: 'उपयोग की शर्तें',
       policyDisclaimer: 'अस्वीकरण', policyA11y: 'अभिगम्यता कथन',
+      faqToggle: 'अक्सर पूछे जाने वाले प्रश्न (FAQ)',
       counterPrefix: 'कुल वेबसाइट विज़िट (सभी उपयोगकर्ता, साझा काउंटर):',
       counterLocal: 'स्थानीय विज़िट अनुमान (केवल इस ब्राउज़र पर):',
       counterStale: ' (ऑफ़लाइन — अंतिम ज्ञात आँकड़ा)', counterLoading: 'विज़िट आँकड़ा लोड हो रहा है…',
@@ -3760,6 +4869,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
       nav5: '5. District Planning & Statistics', nav6: '6. Panchayat & Rural Development',
       nav7: '7. Public Health & Ayushman Bharat', nav8: '8. MP e-District (Lok Sewa) Portal',
       nav9: '9. Women & Child Development', nav10: '10. Samagra Portal 2.0',
+      nav11: '11. Identity & Personal Services', nav12: '12. Revenue Department (Land Records)',
       quickTitle: '⚡ Important Services (Quick Links)',
       ql1: 'Samagra 2.0', ql2: 'Social Security Pension', ql3: 'Sambal 2.0', ql4: 'Ration Mitra',
       ql5: 'e-GramSwaraj', ql6: 'Panchayat Darpan', ql7: 'Ayushman Bharat', ql8: 'CRS Birth & Death',
@@ -3771,6 +4881,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
       footerOwner: 'Janpad Panchayat Thikri, District Barwani (M.P.) © 2026 — Independent non-governmental reference portal',
       policyPrivacy: 'Privacy Policy', policyHyperlink: 'Hyperlinking Policy', policyTerms: 'Terms of Use',
       policyDisclaimer: 'Disclaimer', policyA11y: 'Accessibility Statement',
+      faqToggle: 'Frequently Asked Questions (FAQ)',
       counterPrefix: 'Total website visits (shared counter, all users):',
       counterLocal: 'Local visit estimate (this browser only):',
       counterStale: ' (offline — last known value)', counterLoading: 'Loading visit counter…',
@@ -4520,6 +5631,397 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
         "पेंशन हितग्राही सूचना": "Pension Beneficiary Information",
         "📄 Family Migration Application Form": "📄 Family Migration Application Form",
         "📄 Pension Death Formate": "📄 Pension Death Form",
+        "महत्वपूर्ण सूचना:": "Important Notice:",
+        "यह आधिकारिक शासकीय वेबसाइट नहीं, केवल अशासकीय सुगमकर्ता/संदर्भ मंच है।": "This is not an official government website; it is only an independent facilitator/reference platform.",
+        "नीचे दिए गए लिंक संबंधित विभागों के बाह्य आधिकारिक पोर्टल हैं।": "The links below are external official portals of the concerned departments.",
+        "आवेदन, भुगतान, पात्रता और नवीनतम नियमों की पुष्टि संबंधित विभाग की आधिकारिक वेबसाइट या कार्यालय से ही करें।": "Please confirm applications, payments, eligibility and the latest rules only on the concerned department official website or office.",
+        "🪪 पहचान एवं अन्य व्यक्तिगत सेवाएँ (Identity & Personal Services)": "🪪 Identity & Personal Services",
+        "🪪 पहचान एवं अन्य व्यक्तिगत सेवाएँ": "🪪 Identity & Personal Services",
+        "🏛️ विभाग 12: राजस्व विभाग — भू-संसाधन प्रबंधन (Revenue Department / MP Bhulekh)": "🏛️ Department 12: Revenue Department — Land Resource Management (MP Bhulekh)",
+        "🏛️ विभाग 12: राजस्व विभाग (भू-संसाधन)": "🏛️ Department 12: Revenue Department (Land Records)",
+        "1. 👆 myAadhaar लॉगिन — आधार, OTP/बायोमेट्रिक से प्रवेश": "1. 👆 myAadhaar Login — Aadhaar, OTP/Biometric",
+        "आधार लॉगिन": "Aadhaar Login",
+        "पात्रता: पंजीकृत मोबाइल से लिंक आधार संख्या या 16 अंकीय VID वाले निवासी।": "Eligibility: Residents with an Aadhaar number or 16-digit VID linked to a registered mobile.",
+        "दस्तावेज: आधार संख्या/VID और पंजीकृत मोबाइल पर प्राप्त OTP।": "Documents: Aadhaar number/VID and the OTP received on the registered mobile.",
+        "प्रक्रिया: Welcome to myAadhaar पेज पर Login चुनें → आधार/VID दर्ज करें → OTP सत्यापित करें → सेवा चुनें।": "Process: Select Login on Welcome to myAadhaar → enter Aadhaar/VID → verify OTP → choose a service.",
+        "2. eAadhaar डाउनलोड": "2. eAadhaar Download",
+        "डिजिटल हस्ताक्षरित PDF": "Digitally Signed PDF",
+        "पात्रता: आधारधारक जिसका मोबाइल नंबर आधार से लिंक हो अथवा EID/UID जानकारी उपलब्ध हो।": "Eligibility: Aadhaar holder with a linked mobile number or known EID/UID details.",
+        "दस्तावेज: आधार संख्या/VID एवं OTP; EID से खोज पर जन्म तिथि/OTP।": "Documents: Aadhaar number/VID and OTP; date of birth/OTP when searching by EID.",
+        "प्रक्रिया: Download Aadhaar चुनें → आधार/VID दर्ज करें → OTP सत्यापित करें → पासवर्ड (जन्म वर्ष) देकर PDF डाउनलोड करें।": "Process: Choose Download Aadhaar → enter Aadhaar/VID → verify OTP → download password-protected PDF using year of birth.",
+        "3. आधार संख्या / EID / SID पता करें": "3. Retrieve Aadhaar Number / EID / SID",
+        "आधार खोज": "Aadhaar Retrieval",
+        "पात्रता: जिन्हें अपनी आधार संख्या, एनरोलमेंट ID (EID) या सेवा ID (SID) जाननी हो।": "Eligibility: Persons who need to know their Aadhaar number, Enrolment ID (EID) or Service ID (SID).",
+        "दस्तावेज: पंजीकृत मोबाइल पर OTP तथा EID/SID खोज के लिए आवश्यक विवरण।": "Documents: OTP on the registered mobile and the details required for EID/SID search.",
+        "प्रक्रिया: Retrieve Aadhaar सेवा चुनें → विवरण भरें → OTP सत्यापित करें → संख्या/ID देखें।": "Process: Select the Retrieve service → enter details → verify OTP → view the number/ID.",
+        "4. ईमेल / मोबाइल नंबर सत्यापित करें": "4. Verify Email / Mobile",
+        "संपर्क सत्यापन": "Contact Verification",
+        "पात्रता: आधार रिकॉर्ड में दर्ज ईमेल या मोबाइल नंबर सत्यापित करवाने वाले आधारधारक।": "Eligibility: Aadhaar holders who want to verify the email or mobile recorded in their Aadhaar.",
+        "दस्तावेज: आधार संख्या/VID और पंजीकृत मोबाइल पर OTP।": "Documents: Aadhaar number/VID and OTP on the registered mobile.",
+        "प्रक्रिया: Verify Email/Mobile चुनें → आधार विवरण भरें → OTP से सत्यापन पूरा करें।": "Process: Choose Verify Email/Mobile → enter Aadhaar details → complete verification with OTP.",
+        "5. परिवार के सदस्य की मृत्यु की सूचना": "5. Report Death of a Family Member",
+        "आधार निष्क्रियता": "Aadhaar Deactivation",
+        "पात्रता: मृतक आधारधारक के परिवार के सदस्य/वैध प्रतिनिधि।": "Eligibility: Family members or authorised representatives of a deceased Aadhaar holder.",
+        "दस्तावेज: मृतक की आधार संख्या, मृत्यु प्रमाण पत्र तथा आवेदक की पहचान एवं OTP।": "Documents: Deceased persons Aadhaar number, death certificate and the applicants identity with OTP.",
+        "प्रक्रिया: Tathya/resident लॉगिन से Report Death चुनें → विवरण भरें → मृत्यु प्रमाण अपलोड करें → आवेदन जमा करें।": "Process: Login to Tathya as resident → choose Report Death → fill details → upload proof → submit.",
+        "6. VID जेनरेटर — 16 अंकीय वर्चुअल ID": "6. VID Generator — 16-digit Virtual ID",
+        "16 अंकीय VID": "16-digit VID",
+        "पात्रता: आधार संख्या साझा किए बिना सेवा लेना चाहने वाला आधारधारक।": "Eligibility: Aadhaar holders who wish to avoid sharing their Aadhaar number.",
+        "दस्तावेज: आधार संख्या और पंजीकृत मोबाइल पर OTP।": "Documents: Aadhaar number and OTP on the registered mobile.",
+        "प्रक्रिया: Generate/Retrieve VID चुनें → OTP सत्यापित करें → VID प्राप्त करें; समय सीमा समाप्त होने पर नया VID बनाएँ।": "Process: Choose Generate/Retrieve VID → verify OTP → obtain VID; generate a new one after expiry.",
+        "7. आधार लॉक / अनलॉक": "7. Lock / Unlock Aadhaar",
+        "अस्थायी लॉक": "Temporary Lock",
+        "पात्रता: अपने आधार बायोमेट्रिक उपयोग को अस्थायी रूप से रोकना/शुरू करना चाहने वाले आधारधारक।": "Eligibility: Aadhaar holders who want to temporarily stop or resume biometric authentication.",
+        "प्रक्रिया: Lock/Unlock Aadhaar चुनें → OTP सत्यापित करें → लॉक या अनलॉक का विकल्प चुनें। सेवा सावधानीपूर्वक उपयोग करें।": "Process: Choose Lock/Unlock Aadhaar → verify OTP → select lock or unlock. Use this service carefully.",
+        "8. बैंक सीडिंग स्थिति (BASE / DBT)": "8. Bank Seeding Status (BASE / DBT), NPCI",
+        "DBT सीडिंग": "DBT Seeding",
+        "पात्रता: DBT/सब्सिडी लाभ प्राप्त करने वाले तथा आधार को बैंक खाते से लिंक करना चाहने वाले नागरिक।": "Eligibility: Citizens receiving DBT/subsidy benefits or wishing to link Aadhaar to their bank account.",
+        "दस्तावेज: आधार संख्या/VID, बैंक खाता संख्या/IFSC और पंजीकृत मोबाइल पर OTP।": "Documents: Aadhaar number/VID, bank account number/IFSC and OTP on the registered mobile.",
+        "प्रक्रिया: NPCI BASE/DBT पोर्टल पर खाते की सीडिंग स्थिति जांचें; लिंक न होने पर बैंक शाखा/नेटबैंकिंग से Aadhaar seeding करवाएँ।": "Process: Check seeding status on the NPCI BASE/DBT portal; if not linked, complete Aadhaar seeding via bank branch/netbanking.",
+        "🌐 BASE होम »": "🌐 BASE Home »",
+        "🌐 UIDAI DBT जानकारी »": "🌐 UIDAI DBT Info »",
+        "9. एनरोलमेंट / अपडेट अनुरोध की स्थिति": "9. Check Enrolment or Update Status",
+        "आवेदन ट्रैकिंग": "Request Tracking",
+        "पात्रता: आधार नया एनरोलमेंट या डेटा अपडेट हेतु आवेदन दर्ज कर चुके नागरिक।": "Eligibility: Citizens who have submitted a new Aadhaar enrolment or data-update request.",
+        "दस्तावेज: एनरोलमेंट ID (EID) / अनुरोध (SR) संख्या।": "Documents: Enrolment ID (EID) or Service Request (SR) number.",
+        "प्रक्रिया: Check Aadhaar Status पर EID/SR दर्ज करें → अनुरोध की वर्तमान स्थिति देखें।": "Process: Enter EID/SR on Check Aadhaar Status → view the current status of the request.",
+        "10. NPCI BASE (Bharat Aadhaar Seeding Enabler) एवं DBT — जानकारी": "10. NPCI BASE (Bharat Aadhaar Seeding Enabler) and DBT — Information",
+        "आधार-बैंक लिंकिंग": "AadhaarBank Linking",
+        "क्या है: BASE, NPCI का ऐसा इंटरफेस है जिसके माध्यम से बैंक आधार संख्या और खाते को सुरक्षित रूप से सीड (लिंक) करते हैं, जिससे DBT लाभ सीधे खाते में पहुँचते हैं।": "What it is: BASE is an NPCI interface through which banks securely seed (link) Aadhaar numbers to accounts so DBT benefits reach the account directly.",
+        "पात्रता: राशन सब्सिडी, पेंशन, लाड़ली बहना/लक्ष्मी, किसान या अन्य DBT योजनाओं के लाभार्थी।": "Eligibility: Beneficiaries of ration subsidy, pensions, Ladli Behna/Laxmi, farmer or other DBT schemes.",
+        "दस्तावेज: आधार कार्ड, सक्रिय बैंक खाता (IFSC सहित) और आधार से लिंक मोबाइल नंबर।": "Documents: Aadhaar card, active bank account (with IFSC) and a mobile number linked to Aadhaar.",
+        "प्रक्रिया: बैंक/CSC पर आधार-सीडिंग करवाएँ → NPCI BASE/DBT पोर्टल पर स्थिति जानें → DBT लाभों की प्राप्ति सत्यापित करें।": "Process: Complete Aadhaar seeding at the bank/CSC → check status on the NPCI BASE/DBT portal → verify receipt of DBT benefits.",
+        "🌐 NPCI BASE पोर्टल »": "🌐 NPCI BASE Portal »",
+        "🌐 DBT पोर्टल »": "🌐 DBT Portal »",
+        "🌐 सीडिंग स्थिति »": "🌐 Seeding Status »",
+        "1. Instant PAN — नया e-PAN प्राप्त करें": "1. Instant PAN — Get New e-PAN",
+        "तुरंत e-PAN": "Instant e-PAN",
+        "पात्रता: DIGILOCKER खाते वाले तथा आधार e-KYC उपलब्ध Indian नागरिक (वेब पर नया PAN आवेदन)।": "Eligibility: Indian citizens with a DigiLocker account and Aadhaar e-KYC for a new PAN application online.",
+        "दस्तावेज: DIGILOCKER लॉगिन, आधार e-KYC और सत्यापित ईमेल/मोबाइल।": "Documents: DigiLocker login, Aadhaar e-KYC and verified email/mobile.",
+        "प्रक्रिया: Instant e-PAN → Digilocker consent दें → e-KYC सत्यापन → डिजिटल हस्ताक्षरित e-PAN PDF डाउनलोड।": "Process: Choose Instant e-PAN → give DigiLocker consent → e-KYC verification → download digitally signed e-PAN PDF.",
+        "2. e-PAN स्थिति जांचें / डाउनलोड करें": "2. Check Status / Download e-PAN",
+        "e-PAN डाउनलोड": "e-PAN Download",
+        "पात्रता: जिनका e-PAN आवेदन लंबित है या जिनका e-PAN जारी हो चुका है।": "Eligibility: Persons with a pending e-PAN request or an already issued e-PAN.",
+        "दस्तावेज: PAN अनुरोध संख्या / आधार संख्या और पंजीकृत मोबाइल पर OTP।": "Documents: PAN request number / Aadhaar number and OTP on the registered mobile.",
+        "प्रक्रिया: Check Status/Download e-PAN चुनें → विवरण भरें → स्थिति देखें या PDF डाउनलोड करें।": "Process: Choose Check Status/Download e-PAN → enter details → view status or download the PDF.",
+        "3. आधार-PAN लिंक करें / स्थिति देखें": "3. Link Aadhaar / View Status",
+        "आधार-PAN लिंक": "AadhaarPAN Link",
+        "पात्रता: PAN धारक जिन्हें आधार संख्या से PAN लिंक करवाना है या लिंक स्थिति जाननी है।": "Eligibility: PAN holders who need to link Aadhaar to PAN or check the linking status.",
+        "दस्तावेज: PAN संख्या, आधार संख्या, नाम व जन्म तिथि (PAN अनुसार)।": "Documents: PAN number, Aadhaar number, name and date of birth as per PAN.",
+        "प्रक्रिया: Link Aadhaar चुनें → PAN/आधार विवरण भरें → सत्यापन करें; स्थिति हेतु View Status खोलें।": "Process: Choose Link Aadhaar → enter PAN/Aadhaar details → verify; open View Status to see the link status.",
+        "4. PAN स्थिति सत्यापित करें": "4. Verify PAN Status",
+        "PAN सत्यापन": "PAN Verification",
+        "पात्रता: PAN कार्ड की वैधता/स्थिति जांचना चाहने वाला कोई भी नागरिक या संस्था।": "Eligibility: Any citizen or organisation wishing to check the validity/status of a PAN.",
+        "दस्तावेज: PAN संख्या, नाम और जन्म तिथि।": "Documents: PAN number, name and date of birth.",
+        "प्रक्रिया: Verify Your PAN चुनें → PAN और विवरण दर्ज करें → स्थिति/नाम सत्यापित करें।": "Process: Choose Verify Your PAN → enter PAN and details → verify status/name.",
+        "नया वोटर कार्ड / वोटर सूची में सुधार": "New Voter Card / Correction in Voter List",
+        "पात्रता: 18 वर्ष या उससे अधिक आयु का भारतीय नागरिक और ग्राम/वार्ड का सामान्य निवासी।": "Eligibility: Indian citizens aged 18 or above and ordinarily resident of the village/ward.",
+        "दस्तावेज: आधार संख्या, निवास प्रमाण, जन्म तिथि प्रमाण और फोटो।": "Documents: Aadhaar number, proof of residence, proof of date of birth and photograph.",
+        "प्रक्रिया: voters.eci.gov.in पर Form-6 (नाम जोड़ें), Form-7 (सुधार/you Move) या Form-8 (स्थानांतरण) भरें → BLO से सत्यापन → मतदाता सूची में नाम।": "Process: On voters.eci.gov.in fill Form-6 (new enrolment), Form-7 (correction) or Form-8 (shifting) → BLO verification → name in the voter list.",
+        "1. शिक्षण लाइसेंस हेतु आवेदन (Learner Licence)": "1. Apply for Learner Licence",
+        "सारथी पोर्टल": "Sarathi Portal",
+        "पात्रता: 16 वर्ष+ (मोटरसाइकिल 18 वर्ष+) वाले आवेदक।": "Eligibility: Applicants aged 16+ (18+ for motorcycles).",
+        "दस्तावेज: आधार/जन्म तिथि प्रमाण, फोटो, निवास प्रमाण व चिकित्सा प्रमाण (वर्ग के अनुसार)।": "Documents: Aadhaar/date-of-birth proof, photo, residence proof and medical certificate (as applicable).",
+        "प्रक्रिया: Sarathi पर LL आवेदन भरें → जानकारी/चिकित्सा परीक्षा → लर्नर लाइसेंस जारी।": "Process: Fill the LL application on Sarathi → knowledge/medical test → learner licence issued.",
+        "2. ड्राइविंग लाइसेंस हेतु आवेदन": "2. Apply for Driving Licence",
+        "पात्रता: वैध लर्नर लाइसेंस धारक या निर्धारित आवेदक।": "Eligibility: Valid learner licence holder or eligible applicant as per rules.",
+        "दस्तावेज: लर्नर लाइसेंस, पहचान/निवास प्रमाण, फोटो व आवेदन शुल्क।": "Documents: Learner licence, identity/residence proof, photograph and fee.",
+        "प्रक्रिया: Sarathi पर DL आवेदन → ड्राइविंग परीक्षण → डिजिटल DL जारी।": "Process: Apply for DL on Sarathi → driving test → digital DL issued.",
+        "3. ड्राइविंग लाइसेंस नवीनीकरण": "3. Apply for DL Renewal",
+        "पात्रता: DL की वैधता समाप्त/समाप्त होने वाली।": "Eligibility: DL expiring or already expired.",
+        "दस्तावेज: मौजूदा DL, पहचान/निवास प्रमाण व फोटो।": "Documents: Existing DL, identity/residence proof and photo.",
+        "प्रक्रिया: DL Services में Renewal चुनें → विवरण/शुल्क → नवीन DL डाउनलोड।": "Process: Choose Renewal in DL Services → details/fee → download renewed DL.",
+        "4. डुप्लिकेट ड्राइविंग लाइसेंस": "4. Apply for Duplicate DL",
+        "पात्रता: DL खोने/क्षतिग्रस्त होने पर पुनः प्रति चाहने वाले धारक।": "Eligibility: Holder whose DL is lost or damaged and needs a duplicate copy.",
+        "दस्तावेज: DL संख्या, पहचान प्रमाण व खोने की सूचना (यदि लागू)।": "Documents: DL number, identity proof and loss information (if applicable).",
+        "प्रक्रिया: DL Services में Duplicate DL चुनें → विवरण भरें → डुप्लिकेट DL जारी।": "Process: Choose Duplicate DL in DL Services → fill details → duplicate DL issued.",
+        "5. पता परिवर्तन (DL/वाहन रिकॉर्ड)": "5. Apply for Change of Address",
+        "पात्रता: निवास स्थान बदल चुके ड्राइविंग लाइसेंस/वाहन धारक।": "Eligibility: DL/vehicle holders who have changed their residence.",
+        "दस्तावेज: नया निवास प्रमाण, DL/वाहन पंजीयन संख्या व पहचान प्रमाण।": "Documents: New residence proof, DL/vehicle registration number and identity proof.",
+        "प्रक्रिया: DL Services में Change of Address चुनें → नया पता दर्ज करें → शुल्क भरकर सुधार करवाएँ।": "Process: Choose Change of Address in DL Services → enter new address → pay fee and update.",
+        "6. मोबाइल नंबर अपडेट": "6. Mobile Number Update",
+        "पात्रता: पंजीकृत मोबाइल नंबर बदलना चाहने वाला सारथी उपयोगकर्ता।": "Eligibility: Sarathi user who wants to change the registered mobile number.",
+        "दस्तावेज: DL/लर्नर लाइसेंस संख्या, पहचान प्रमाण व नया मोबाइल नंबर।": "Documents: DL/learner licence number, identity proof and the new mobile number.",
+        "प्रक्रिया: Mobile Number Update चुनें → OTP सत्यापित करें → नया नंबर पंजीकृत करें।": "Process: Choose Mobile Number Update → verify OTP → register the new number.",
+        "1. बिजली बिल भुगतान": "1. Electricity Bill Payment",
+        "ऑनलाइन बिल देखें व UPI/कार्ड/नेटबैंकिंग से भुगतान करें।": "Pay the bill online via UPI/card/netbanking.",
+        "2. कनेक्शन नाम परिवर्तन": "2. Name Transfer of Connection",
+        "नामांतरण हेतु आवेदन व दस्तावेज़ जमा करें।": "Submit the application and documents for name transfer.",
+        "3. नया घरेलू कनेक्शन": "3. New Domestic Connection",
+        "नया घरेलू कनेक्शन हेतु ऑनलाइन आवेदन करें।": "Apply online for a new domestic connection.",
+        "4. नया कृषि कनेक्शन": "4. New Agricultural Connection",
+        "कृषि पंप/कनेक्शन हेतु आवेदन व दस्तावेज़ जमाएँ।": "Apply with documents for an agricultural connection.",
+        "5. नया व्यावसायिक कनेक्शन": "5. New Commercial Connection",
+        "व्यापारिक कनेक्शन हेतु ऑनलाइन आवेदन करें।": "Apply online for a commercial connection.",
+        "6. लोड बढ़ाना / घटाना": "6. Increase / Reduce Load",
+        "लोड संशोधन हेतु आवेदन करें; अनुमोदन के बाद नया लोड लागू।": "Apply for load modification; revised load applies after approval.",
+        "7. मीटर बदलने हेतु आवेदन": "7. Application for Meter Change",
+        "खराब/समाप्त मीटर बदलने हेतु अनुरोध दर्ज करें।": "Submit a request to replace a faulty/expired meter.",
+        "8. बिजली बिल सुधार": "8. Electricity Bill Correction",
+        "बिल में नाम/पता/राशि सुधार हेतु आवेदन करें।": "Apply to correct name/address/amount in the bill.",
+        "9. कनेक्शन बंद करवाना": "9. Disconnect Connection",
+        "स्थायी कनेक्शन समाप्त हेतु आवेदन व बकाया निपटान।": "Apply for permanent disconnection and clear dues.",
+        "10. बिल भुगतान रसीद": "10. Bill Payment Receipt",
+        "भुगतान के बाद डिजिटल रसीद डाउनलोड व सत्यापन।": "Download and verify the digital receipt after payment.",
+        "11. सोलर रूफटॉप योजना": "11. Solar Rooftop Scheme",
+        "PM Surya Ghar पर रूफटॉप सोलर आवेदन व सब्सिडी जानकारी।": "Apply for rooftop solar and view subsidy details on PM Surya Ghar.",
+        "GeM — सरकारी खरीद / विक्रेता पंजीयन": "GeM — Government Procurement / Vendor Registration",
+        "व्यापार पोर्टल": "Government e-Marketplace",
+        "पात्रता: सरकारी क्रय हेतु वस्तु/सेवा आपूर्ति करने वाले विक्रेता, MSME तथा सरकारी विभाग/PSU।": "Eligibility: Vendors, MSMEs and government departments/PSUs supplying goods or services.",
+        "दस्तावेज: GSTIN, PAN, बैंक विवरण, आधार/वोटर पहचान व वर्गीकृत उत्पाद विवरण।": "Documents: GSTIN, PAN, bank details, Aadhaar/voter ID and product category details.",
+        "प्रक्रिया: gem.gov.in पर विक्रेता पंजीयन करें → प्रोफाइल/टेंडर देखें → बोली दर्ज करें → ऑर्डर व भुगतान।": "Process: Register as a vendor on gem.gov.in → view profile/tenders → submit bids → order and payment.",
+        "AadhaarFaceRD — चेहरा प्रमाणीकरण ऐप": "AadhaarFaceRD — Face Authentication App",
+        "आधार फेस ऑथेंटिकेशन हेतु UIDAI का आधिकारिक ऐप।": "Official UIDAI app for Aadhaar face authentication.",
+        "Aadhaar (Pehchaan) — UIDAI ऐप": "Aadhaar (Pehchaan) — UIDAI App",
+        "आधार सेवाएँ, QR स्कैन व पंजीकृत मोबाइल प्रबंधन हेतु आधिकारिक ऐप।": "Official app for Aadhaar services, QR scan and registered mobile management.",
+        "eAadhaar/mAadhaar QR कोड स्कैन कर विवरण सत्यापित करें।": "Scan eAadhaar/mAadhaar QR codes to verify details.",
+        "🔐 Welcome to myAadhaar — Login with Aadhaar and OTP तथा eAadhaar Download": "🔐 Welcome to myAadhaar — Login with Aadhaar and OTP and eAadhaar Download",
+        "🪪 PAN एवं कर सेवाएँ — e-PAN, आधार लिंक व PAN सत्यापन": "🪪 PAN & Tax Services — e-PAN, Aadhaar Linking and PAN Verification",
+        "🗳️ मतदाता सेवा — नया वोटर कार्ड / सुधार": "🗳️ Voter Services — New Voter Card / Correction",
+        "🚗 परिवहन — वाहन पंजीयन एवं अन्य सेवाएँ (Sarathi)": "🚗 Transport — Vehicle Registration and Other Services (Sarathi)",
+        "डिजिलॉकर — डिजिटल दस्तावेज़ लॉकर": "DigiLocker — Digital Document Locker",
+        "मान्य दस्तावेज़": "Valid Digital Document",
+        "पात्रता: आधार/मोबाइल से लिंक DIGILOCKER खाता वाले नागरिक।": "Eligibility: Citizens with a DigiLocker account linked to Aadhaar/mobile.",
+        "दस्तावेज: आधार संख्या, पंजीकृत मोबाइल व ईमेल।": "Documents: Aadhaar number, registered mobile and email.",
+        "प्रक्रिया: digilocker.gov.in पर लॉगिन करें → जारीकर्ता विभाग चुनें → दस्तावेज़ प्राप्त करें व सत्यापित PDF डाउनलोड करें।": "Process: Login at digilocker.gov.in → choose the issuer → fetch the document and download the verified PDF.",
+        "🔓 डिजिलॉकर — दस्तावेज डाउनलोड / सत्यापन": "🔓 DigiLocker — Document Download / Verification",
+        "⚡ बिजली सेवाएँ — MPWZ / म.प्र. विद्युत वितरण": "⚡ Electricity Services — MPWZ / MP Power Distribution",
+        "🛒 व्यापार पोर्टल — GeM ( Government e-Marketplace )": "🛒 Trade Portal — GeM ( Government e-Marketplace )",
+        "📱 आधार सेवा — मोबाइल ऐप्स": "📱 Aadhaar Services — Mobile Apps",
+        "1. भू-संसाधन प्रबंधन मुख्य पोर्टल (MP Bhulekh)": "1. Land Resource Management Main Portal (MP Bhulekh)",
+        "राजस्व विभाग": "Revenue Department",
+        "पात्रता: भूमि स्वामी, खातेदार, कृषक या संपत्ति संबंधी जानकारी चाहने वाला कोई भी नागरिक।": "Eligibility: Landowners, khatedars, farmers or any citizen needing land-record information.",
+        "दस्तावेज: खसरा/खाता संख्या, ग्राम/जिला का नाम व आधार/पहचान प्रमाण (जहाँ आवश्यक)।": "Documents: Khasra/khata number, village/district name and identity proof where required.",
+        "प्रक्रिया: पोर्टल खोलें → जिला/तेहसील/ग्राम चुनें → खसरा/खाता संख्या या नाम से रिकॉर्ड खोजें।": "Process: Open the portal → select district/tehsil/village → search records by khasra/khata number or name.",
+        "🌐 मुख्य पोर्टल खोलें »": "🌐 Open Main Portal »",
+        "2. भूखंड विवरण खोजें (Bhu-Abhilekh)": "2. Search Land Parcel Details (Bhu-Abhilekh)",
+        "खसरा विवरण": "Khasra Details",
+        "पात्रता: अपने भूखंड का क्षेत्रफल, मालिकाना व अन्य विवरण देखना चाहने वाले नागरिक।": "Eligibility: Citizens wishing to view area, ownership and other details of their land parcel.",
+        "दस्तावेज: खसरा/खाता संख्या अथवा खातेदार का नाम व ग्राम विवरण।": "Documents: Khasra/khata number or khatedar name and village details.",
+        "प्रक्रिया: Bhu-Abhilekh खोलें → स्थान चुनें → खसरा/नाम से खोजें → विवरण देखें/प्रिंट करें।": "Process: Open Bhu-Abhilekh → select location → search by khasra/name → view/print details.",
+        "3. आबादी अधिकार अभिलेख": "3. Abadi Adhikar Abhilekh (Habitation Rights Record)",
+        "आबादी रिकॉर्ड": "Habitation Record",
+        "पात्रता: ग्राम में आबादी/निवास संबंधी अभिलेख देखना चाहने वाले ग्रामीण निवासी।": "Eligibility: Rural residents wishing to view habitation/residency records of a village.",
+        "दस्तावेज: ग्राम, जिला व संबंधित खाता/खसरा विवरण।": "Documents: Village, district and related khata/khasra details.",
+        "प्रक्रिया: आबादी अधिकार अभिलेख खोलें → ग्राम चुनें → रिकॉर्ड खोजें व देखें।": "Process: Open Abadi Adhikar records → select village → search and view the record.",
+        "4. अभिलेखागार दस्तावेज़ (स्कैन)": "4. Record Room Documents (Scanned)",
+        "स्कैन दस्तावेज़": "Scanned Documents",
+        "पात्रता: पुराने भू-अभिलेख/दस्तावेज़ों की स्कैन प्रति चाहने वाले नागरिक।": "Eligibility: Citizens needing scanned copies of old land records/documents.",
+        "दस्तावेज: खसरा/खाता संख्या, वर्ष व ग्राम/जिला विवरण।": "Documents: Khasra/khata number, year and village/district details.",
+        "प्रक्रिया: Record Room खोलें → विवरण भरें → स्कैन दस्तावेज़ देखें/डाउनलोड करें।": "Process: Open Record Room → enter details → view/download the scanned document.",
+        "5. RCMS आदेश प्रतिलिपि": "5. RCMS Order Copy",
+        "आदेश प्रतिलिपि": "Order Copy",
+        "पात्रता: भूमि विवाद/राजस्व मामलों में RCMS आदेश की प्रतिलिपि चाहने वाले पक्षकार।": "Eligibility: Parties in land disputes/revenue cases needing an RCMS order copy.",
+        "दस्तावेज: मामला/आदेश संख्या, जिला व पक्षकार का नाम।": "Documents: Case/order number, district and party name.",
+        "प्रक्रिया: RCMS खोलें → मामला खोजें → आदेश प्रतिलिपि देखें/प्रिंट करें।": "Process: Open RCMS → search the case → view/print the order copy.",
+        "6. व्यवहार न्यायालय प्रकरण": "6. Civil Court Cases",
+        "न्यायालय प्रकरण": "Civil Court Case",
+        "पात्रता: भूमि/संपत्ति से संबंधित व्यवहार न्यायालय के मामलों की जानकारी चाहने वाले नागरिक।": "Eligibility: Citizens seeking information on civil court cases related to land/property.",
+        "दस्तावेज: प्रकरण संख्या, न्यायालय/जिला व पक्षकार का नाम।": "Documents: Case number, court/district and party name.",
+        "प्रक्रिया: Civil Court Case खोलें → प्रकरण खोजें → सुनवाई तिथि/स्थिति देखें।": "Process: Open Civil Court Case → search the case → view hearing date/status.",
+        "7. ट्रांज़ैक्शन विवरण": "7. Transaction Details",
+        "लेन-देन विवरण": "Transaction Details",
+        "पात्रता: भूमि हस्तांतरण/लेन-देन का विवरण देखना चाहने वाले खातेदार या हितधारक।": "Eligibility: Khatedars or stakeholders wishing to view land transfer/transaction details.",
+        "दस्तावेज: खसरा/खाता संख्या, ग्राम व लेन-देन अवधि।": "Documents: Khasra/khata number, village and transaction period.",
+        "प्रक्रिया: Transaction Details खोलें → खोजशब्द दर्ज करें → लेन-देन का विवरण देखें।": "Process: Open Transaction Details → enter search terms → view transaction details.",
+        "🗺️ भू-संसाधन प्रबंधन — मुख्य पोर्टल एवं Quick Links": "🗺️ Land Resource Management — Main Portal and Quick Links",
+        "🏛️ लोकल गवर्नमेंट डायरेक्टरी — ग्राम पंचायत / जनपद / जिला कोड एवं विवरण": "🏛️ Local Government Directory — Gram Panchayat / Janpad / District Codes and Details",
+        "बालिका का जन्म 1 जनवरी 2006 या उसके बाद; माता-पिता म.प्र. के मूल निवासी, आयकरदाता न हों, परिवार में अधिकतम दो संतान, आंगनवाड़ी में पंजीयन।": "The girl child must be born on or after 1 January 2006; parents must be native residents of Madhya Pradesh, non-income-tax-payers, with at most two children, and registered at an Anganwadi centre.",
+        "कक्षा 6वीं ₹2,000 · 9वीं ₹4,000 · 11वीं/12वीं ₹6,000 · स्नातक/व्यावसायिक ₹25,000 · 21 वर्ष पूर्ण होने पर ₹1,00,000; कुल आश्वासन प्रमाण पत्र ₹1,43,000।": "Class 6 ₹2,000 · Class 9 ₹4,000 · Class 11/12 ₹6,000 · Graduate/professional ₹25,000 · ₹1,00,000 on completing 21 years; total assurance certificate ₹1,43,000.",
+        "जन्म प्रमाण पत्र, माता-पिता के साथ फोटो, मूल निवासी प्रमाण/राशन कार्ड, मतदाता पहचान पत्र (जहाँ लागू), टीकाकरण कार्ड, समग्र आईडी (बालिका व परिवार), द्वितीय संतान में परिवार नियोजन प्रमाण।": "Birth certificate, photo with parents, native-residence proof/ration card, voter ID (where applicable), vaccination card, Samagra ID (child and family), and family-planning certificate in case of a second child.",
+        "मुख्य पोर्टल पर योजना विवरण, पात्रता व हितग्राही सेवाएँ देखें; आवेदन/स्थिति नीचे दिए Quick Links से करें।": "View scheme details, eligibility and beneficiary services on the main portal; use the Quick Links below for application/status.",
+        "3. आधार एवं व्यक्तिगत जानकारी अपडेट": "3. Aadhaar and Personal Information Update",
+        "पात्रता: ई-श्रम रिकॉर्ड में नाम/जन्मतिथि/पता सुधार चाहने वाले पंजीकृत श्रमिक।": "Eligibility: Registered workers wishing to correct name/date of birth/address in the e-Shram record.",
+        "दस्तावेज: आधार कार्ड, पुराना UAN व संबंधित प्रमाण दस्तावेज़।": "Documents: Aadhaar card, old UAN and related supporting documents.",
+        "प्रक्रिया: लॉगिन करें → Personal Details में सुधार चुनें → दस्तावेज़ अपलोड → OTP से सत्यापित करें।": "Process: Log in → choose correction in Personal Details → upload documents → verify with OTP.",
+        "4. मोबाइल नंबर अपडेट": "4. Mobile Number Update",
+        "पात्रता: पंजीकृत मोबाइल बदलना चाहने वाला ई-श्रम धारक।": "Eligibility: e-Shram holder wishing to change the registered mobile number.",
+        "दस्तावेज: UAN/आधार संख्या व नया मोबाइल नंबर।": "Documents: UAN/Aadhaar number and the new mobile number.",
+        "प्रक्रिया: लॉगिन करें → Contact Details में मोबाइल बदलें → OTP सत्यापन करें।": "Process: Log in → change mobile number in Contact Details → verify with OTP.",
+        "5. व्यवसाय एवं कार्य विवरण अपडेट": "5. Occupation and Work Details Update",
+        "पात्रता: जिनका व्यवसाय/कार्य विवरण बदल गया है या जोड़ना है।": "Eligibility: Workers whose occupation/work details have changed or need to be added.",
+        "दस्तावेज: UAN, कार्य/व्यवसाय विवरण व संबंधित प्रमाण।": "Documents: UAN, work/occupation details and related proof.",
+        "प्रक्रिया: लॉगिन करें → Work Details में नया व्यवसाय/कार्य दर्ज करें → सहेजें।": "Process: Log in → enter the new occupation/work in Work Details → save.",
+        "6. ई-श्रम UAN प्राप्त करें व संबंधित सेवाएँ": "6. Get e-Shram UAN and Related Services",
+        "पात्रता: असंगठित श्रमिक जो UAN प्राप्त करना चाहते हैं।": "Eligibility: Unorganised workers who want to obtain a UAN.",
+        "दस्तावेज: आधार संख्या, मोबाइल, फोटो व व्यवसाय विवरण।": "Documents: Aadhaar number, mobile number, photo and occupation details.",
+        "प्रक्रिया: पंजीयन पूर्ण करने पर UAN generate होता है; उसी से कार्ड/प्रमाणपत्र डाउनलोड करें।": "Process: A UAN is generated on completing registration; use it to download the card/certificate.",
+        "🌐 NPCI आधिकारिक पोर्टल »": "🌐 NPCI Official Portal »",
+        "🌐 Get New e-PAN »": "🌐 Get New e-PAN »",
+        "🌐 Check Status / Download e-PAN »": "🌐 Check Status / Download e-PAN »",
+        "🌐 अर्हता दिनांक 01.01.2003 की निर्वाचक सूची »": "🌐 Electoral Roll as on 01.01.2003 »",
+        "🌐 मतदाता सूचि डाउनलोड करें »": "🌐 Download Voter List »",
+        "🌐 मतदान केन्द्रों की सूची 2025-26 »": "🌐 List of Polling Stations 2025-26 »",
+        "आधार/VID से लॉगिन करें तथा eAadhaar डाउनलोड करें।": "Log in with Aadhaar/VID and download eAadhaar.",
+        "मुख्य सामग्री पर जाएं (Skip to Main Content)": "Skip to Main Content",
+        "समग्र पोर्टल": "Samagra Portal",
+        "— समग्र ID, e-KYC, Family Partition, सुधार और डिवाइस पंजीकरण।": "— Samagra ID, e-KYC, Family Partition, corrections and device registration.",
+        "सामाजिक न्याय एवं दिव्यांगजन": "Social Justice and Empowerment of Persons with Disabilities",
+        "— 12 पेंशन योजनाएँ, NFBS, SPARSH/UDID, विवाह योजनाएँ।": "— 12 pension schemes, NFBS, SPARSH/UDID and marriage schemes.",
+        "श्रम एवं संबल 2.0": "Labour and Sambal 2.0",
+        "— संबल पंजीयन, Ex-Gratia Assistance, Karmakar Board Serviceएँ।": "— Sambal registration, Ex-Gratia Assistance and Karmakar Board services.",
+        "खाद्य, नागरिक आपूर्ति एवं राशन मित्र": "Food, Civil Supplies and Ration Mitra",
+        "— NFSA Eligibility Slip, e-PoS, राशन वितरण।": "— NFSA Eligibility Slip, e-PoS and ration distribution.",
+        "जिला योजना एवं सांख्यिकी": "District Planning and Statistics",
+        "— जन्म-मृत्यु पंजीयन, संशोधन अधिनियम 2026, Marriage Registration।": "— Birth and death registration, Amendment Act 2026, Marriage Registration.",
+        "पंचायत एवं ग्रामीण विकास": "Panchayat and Rural Development",
+        "— SBM-G, e-GramSwaraj, Panchayat Darpan, DSC/Java टूल, कर भुगतान।": "— SBM-G, e-GramSwaraj, Panchayat Darpan, DSC/Java tools and tax payment.",
+        "लोक स्वास्थ्य एवं आयुष्मान भारत": "Public Health and Ayushman Bharat",
+        "— PM-JAY, निरामयम, वयो वंदना, पात्रता सूची।": "— PM-JAY, Niramayam, Vayo Vandana and eligibility list.",
+        "म.प्र. ई-जिला (लोक सेवा)": "M.P. e-District (Public Services)",
+        "— आय/निवास/जाति प्रमाण पत्र, आवेदन स्थिति, डिजिटल प्रमाण पत्र।": "— Income/residence/caste certificates, application status and digital certificates.",
+        "महिला एवं बाल विकास": "Women and Child Development",
+        "— लाड़ली बहना योजना, पात्रता, किस्त स्थिति।": "— Ladli Behna Scheme, eligibility and instalment status.",
+        "— वेब होम, डिवाइस पंजीकरण यूटिलिटी और मैनुअल।": "— Web home, device registration utility and manual.",
+        "पहचान एवं अन्य व्यक्तिगत सेवाएँ": "Identity and Other Personal Services",
+        "— myAadhaar/eAadhaar, VID, DBT/BASE, PAN, वोटर, बिजली, GeM व आधार ऐप्स।": "— myAadhaar/eAadhaar, VID, DBT/BASE, PAN, voter, electricity, GeM and Aadhaar apps.",
+        "Revenue Department (भू-संसाधन)": "Revenue Department (Land Resources)",
+        "— MP Bhulekh, खसरा/खाता विवरण, RCMS, Civil Court Case व लेन-देन।": "— MP Bhulekh, Khasra/Khata details, RCMS, Civil Court Cases and transactions.",
+        "myAadhaar लॉगिन, eAadhaar डाउनलोड, VID, DBT/BASE, PAN/e-PAN, वोटर कार्ड, डिजिलॉकर, बिजली सेवाएँ, GeM व आधार ऐप्स।": "myAadhaar login, eAadhaar download, VID, DBT/BASE, PAN/e-PAN, voter card, DigiLocker, electricity services, GeM and Aadhaar apps.",
+        "पहचान एवं सेवाएँ खोलें »": "Open Identity and Services »",
+        "12. 🏛️ Revenue Department (भू-संसाधन)": "12. 🏛️ Revenue Department (Land Resources)",
+        "MP Bhulekh / भू-संसाधन प्रबंधन पोर्टल — भूखंड विवरण, आबादी अधिकार, Scanned Documents, RCMS आदेश, Civil Court Case व ट्रांज़ैक्शन विवरण।": "MP Bhulekh / Land Resource Management Portal — parcel details, habitation rights, scanned documents, RCMS orders, Civil Court Cases and transaction details.",
+        "खसरा / खाता": "Khasra / Khata",
+        "रिकॉर्ड रूम": "Record Room",
+        "Revenue Department खोलें »": "Open Revenue Department »",
+        "♿ UDID कार्ड — दिव्यांग प्रमाणपत्र / पहचान कार्ड (Quick Links)": "♿ UDID Card — Disability Certificate / Identity Card (Quick Links)",
+        "SWAVLAMBAN CARD पोर्टल — UDID / दिव्यांग पहचान कार्ड": "SWAVLAMBAN CARD Portal — UDID / Disability Identity Card",
+        "40% या उससे अधिक विकलांगता वाले, म.प्र. के निवासी दिव्यांगजन।": "Persons with 40% or more disability, residing in Madhya Pradesh.",
+        "आधार संख्या, निवास प्रमाण, फोटो व चिकित्सा प्रमाणपत्र (UDID फॉर्म में निर्धारित)।": "Aadhaar number, residence proof, photo and medical certificate (as prescribed in the UDID form).",
+        "प्रक्रिया:": "Process:",
+        "swavlambancard.gov.in पर नया UDID आवेदन भरें → दस्तावेज़ अपलोड → चिकित्सा सत्यापन → UDID कार्ड जारी।": "Fill a new UDID application on swavlambancard.gov.in → upload documents → medical verification → UDID card issued.",
+        "दिव्यांग पोर्टल": "Disability Portal",
+        "नया UDID आवेदन — Quick Link": "New UDID Application — Quick Link",
+        "जिनका अभी UDID पंजीयन नहीं हुआ है या नया आवेदन करना .": "Those who have not yet registered for UDID or wish to apply afresh.",
+        "आधार, चिकित्सा प्रमाणपत्र, फोटो व निवास प्रमाण।": "Aadhaar, medical certificate, photo and residence proof.",
+        "Apply for UDID खोलें → फॉर्म भरें → दस्तावेज़ अपलोड → आवेदन संख्या प्राप्त करें।": "Open Apply for UDID → fill the form → upload documents → obtain application number.",
+        "नया आवेदन": "New Application",
+        "UDID आवेदन की स्थिति — Quick Link": "UDID Application Status — Quick Link",
+        "UDID हेतु आवेदन दर्ज कर चुके व्यक्ति।": "Persons who have already submitted a UDID application.",
+        "आवेदन संख्या / रेफरेंस नंबर व मोबाइल नंबर।": "Application number / reference number and mobile number.",
+        "Track Your Application खोलें → आवेदन संख्या दर्ज करें → वर्तमान स्थिति देखें।": "Open Track Your Application → enter application number → view current status.",
+        "स्थिति जानें": "Check Status",
+        "Local Government Directory (LGD) — पंचायती राज संस्थाओं की आधिकारिक सूची": "Local Government Directory (LGD) — Official List of Panchayati Raj Institutions",
+        "ग्राम पंचायत, जनपद पंचायत व जिला परिषद के कोड/नाम/पदाधिकारी विवरण की जानकारी चाहने वाले नागरिक या अधिकारी।": "Citizens or officials seeking codes, names and office-bearer details of Gram Panchayats, Janpad Panchayats and District Councils.",
+        "राज्य/जिला/विकासखंड का नाम या LGD कोड।": "Name of state/district/development block or LGD code.",
+        "lgdirectory.gov.in खोलें → राज्य/जिला चुनें → ग्राम पंचायत/जनपद/जिला कोड एवं विवरण देखें।": "Open lgdirectory.gov.in → select state/district → view Gram Panchayat/Janpad/District codes and details.",
+        "पंचायत कोड डायरेक्टरी": "Panchayat Code Directory",
+        "💃 मुख्यमंत्री लाड़ली लक्ष्मी योजना — Quick Links (Full URL)": "💃 Chief Minister Ladli Laxmi Scheme — Quick Links (Full URL)",
+        "मुख्य पोर्टल — लाड़ली लक्ष्मी योजना": "Main Portal — Ladli Laxmi Scheme",
+        "लाभ:": "Benefits:",
+        "🌐 मुख्य पोर्टल »": "🌐 Main Portal »",
+        "नवीन आवेदन / पंजीयन": "New Application / Registration",
+        "योजना की शर्तें पूरी करने वाली नया पंजीयन करवाने वाली महिलाएँ।": "Women who fulfil the scheme conditions and wish to register afresh.",
+        "आधार, समग्र ID, बैंक विवरण व आय/निवास प्रमाण।": "Aadhaar, Samagra ID, bank details and income/residence proof.",
+        "Rules/Application पेज खोलें → योजना नियम पढ़ें → ऑनलाइन आवेदन भरें व पावती रखें।": "Open the Rules/Application page → read scheme rules → fill the online application and keep the receipt.",
+        "नवीन आवेदन": "New Application",
+        "लाड़ली लक्ष्मी प्रमाण-पत्र देखें": "View Ladli Laxmi Certificate",
+        "योजना में पंजीकृत व स्वीकृत हितग्राही।": "Beneficiaries registered and approved under the scheme.",
+        "आवेदन/हितग्राही संख्या या आधार संख्या।": "Application/beneficiary number or Aadhaar number.",
+        "View Certificate Details खोलें → विवरण दर्ज करें → प्रमाण-पत्र देखें/डाउनलोड करें।": "Open View Certificate Details → enter details → view/download the certificate.",
+        "प्रमाण-पत्र": "Certificate",
+        "करियर मार्गदर्शिका (Career Margdarshan)": "Career Guidance (Career Margdarshan)",
+        "लाड़ली लक्ष्मी योजना की हितग्राही महिलाएँ व आवेदक।": "Women beneficiaries and applicants of the Ladli Laxmi Scheme.",
+        "हितग्राही/आवेदन संख्या।": "Beneficiary/application number.",
+        "Career Margdarshan पेज खोलें → उपलब्ध मार्गदर्शन विकल्प देखें।": "Open the Career Margdarshan page → view available guidance options.",
+        "मार्गदर्शन": "Guidance",
+        "🧾 ई-श्रम (e-Shram) पोर्टल — पंजीयन, कार्ड व प्रोफाइल सेवाएँ": "🧾 e-Shram Portal — Registration, Card and Profile Services",
+        "1. नया ई-श्रम पंजीयन, ई-श्रम कार्ड डाउनलोड एवं प्रोफाइल संशोधन": "1. New e-Shram Registration, e-Shram Card Download and Profile Modification",
+        "असंगठित क्षेत्र के 16–59 वर्ष के श्रमिक।": "Unorganised sector workers aged 16–59 years.",
+        "आधार संख्या, पंजीकृत मोबाइल, फोटो, व्यवसाय/कार्य विवरण व बैंक विवरण।": "Aadhaar number, registered mobile, photo, occupation/work details and bank details.",
+        "register.eshram.gov.in पर आधार-OTP से पंजीयन करें → UAN/कार्ड डाउनलोड करें → प्रोफाइल संशोधित करें।": "Register with Aadhaar OTP on register.eshram.gov.in → download UAN/card → modify profile.",
+        "UAN कार्ड": "UAN Card",
+        "2. ई-श्रम कार्ड धारक लॉगिन (UAN Login)": "2. e-Shram Card Holder Login (UAN Login)",
+        "ई-श्रम पर पंजीकृत व UAN प्राप्त श्रमिक।": "Workers registered on e-Shram who have obtained a UAN.",
+        "UAN/आधार संख्या व पंजीकृत मोबाइल पर OTP।": "UAN/Aadhaar number and OTP on the registered mobile.",
+        "UAN Login खोलें → UAN/आधार दर्ज करें → OTP से लॉगिन → कार्ड व विवरण देखें।": "Open UAN Login → enter UAN/Aadhaar → log in with OTP → view card and details.",
+        "UAN लॉगिन": "UAN Login",
+        "🔎 म.प्र. आधिकारिक रोजगार पोर्टल (MP Rojgar) — पंजीयन, लॉगिन, अपडेट व नवीनीकरण": "🔎 M.P. Official Employment Portal (MP Rojgar) — Registration, Login, Update and Renewal",
+        "मध्यप्रदेश रोजगार पोर्टल — एकल स्थान पर सभी सेवाएँ": "Madhya Pradesh Employment Portal — All services at one place",
+        "बेरोजगार/रोजगार चाहने वाले, नई नौकरी या पंजीयन नवीनीकरण चाहने वाले नागरिक।": "Unemployed or job-seeking citizens, or those wanting a new job or renewal of registration.",
+        "आधार, शिक्षा/कौशल प्रमाणपत्र, निवास प्रमाण, फोटो व मोबाइल नंबर।": "Aadhaar, education/skill certificates, residence proof, photo and mobile number.",
+        "पोर्टल पर नया पंजीयन करें → लॉगिन करें → प्रोफाइल अपडेट/नवीनीकरण करें → रोजगार आवेदन देखें।": "Register afresh on the portal → log in → update/renew profile → view employment applications.",
+        "🌐 आधिकारिक रोजगार पोर्टल »": "🌐 Official Employment Portal »",
+        "🌐 नया रोजगार पंजीयन »": "🌐 New Employment Registration »",
+        "🌐 रोजगार पोर्टल लॉगिन / पंजीयन अपडेट / नवीनीकरण »": "🌐 Employment Portal Login / Registration Update / Renewal »",
+        "📄 जिला रोजगार कार्यालय सूची (PDF) »": "📄 District Employment Office List (PDF) »",
+        "🔥 प्रधानमंत्री उज्ज्वला योजना (PMUY) — LPG कनेक्शन हेतु जानकारी / आवेदन": "🔥 Pradhan Mantri Ujjwala Yojana (PMUY) — Information / Application for LPG Connection",
+        "PMUY — गरीब परिवारों को LPG कनेक्शन व सब्सिडी": "PMUY — LPG connections and subsidy for poor families",
+        "BPL/अंत्योदय/प्राथमिकता परिवार, SC/ST, वनवासी व चौपाया-मुक्त परिवार (SECC 2011 व डीबीटीली सूची के अनुसार)।": "BPL/Antyodaya/Priority households, SC/ST, tribal and cattle-free households (as per SECC 2011 and DBTL list).",
+        "आधार संख्या, राशन कार्ड/पहचान प्रमाण, निवास प्रमाण व बैंक/DBT विवरण।": "Aadhaar number, ration card/identity proof, residence proof and bank/DBT details.",
+        "pmuy.gov.in पर योजना व पात्रता देखें → निकटतम LPG वितरक/CSC से आवेदन करें → कनेक्शन व सब्सिडी DBT से प्राप्त करें।": "View scheme and eligibility on pmuy.gov.in → apply at the nearest LPG distributor/CSC → receive connection and subsidy through DBT.",
+        "LPG सब्सिडी": "LPG Subsidy",
+        "🆔 ABHA — आधार/ड्राइविंग लाइसेंस से आयुष्मान भारत हेल्थ ID": "🆔 ABHA — Ayushman Bharat Health ID from Aadhaar/Driving Licence",
+        "1. आधार से ABHA नंबर बनाएँ": "1. Create ABHA Number using Aadhaar",
+        "आधार संख्या व पंजीकृत मोबाइल वाले भारतीय निवासी (14 वर्ष+ या अभिभावक सहित)।": "Indian residents with Aadhaar number and registered mobile (14 years+ or with a guardian).",
+        "आधार संख्या, मोबाइल OTP व फोटो/ईमेल (वैकल्पिक)।": "Aadhaar number, mobile OTP and photo/email (optional).",
+        "ABHA Register with Aadhaar खोलें → OTP सत्यापित करें → ABHA NUMBER प्राप्त करें व ABHA कार्ड डाउनलोड करें।": "Open ABHA Register with Aadhaar → verify OTP → obtain ABHA NUMBER and download ABHA card.",
+        "2. ड्राइविंग लाइसेंस से ABHA नंबर बनाएँ": "2. Create ABHA Number using Driving Licence",
+        "वैध ड्राइविंग लाइसेंस वाले नागरिक जिनके पास आधार-OTP विकल्प उपलब्ध नहीं .": "Citizens with a valid driving licence who do not have the Aadhaar-OTP option.",
+        "ड्राइविंग लाइसेंस संख्या, जन्म तिथि व मोबाइल नंबर।": "Driving licence number, date of birth and mobile number.",
+        "Register with Driving Licence खोलें → विवरण भरें → सत्यापन → ABHA नंबर प्राप्त करें।": "Open Register with Driving Licence → enter details → verification → obtain ABHA number.",
+        "DL आधारित": "DL-based",
+        "3. अपने ABHA खाते में लॉगिन करें": "3. Log in to your ABHA Account",
+        "पहले से ABHA नंबर प्राप्त हितग्राही।": "Beneficiaries who already have an ABHA number.",
+        "ABHA नंबर व पंजीकृत मोबाइल/OTP या FACES/QR।": "ABHA number and registered mobile/OTP or FACES/QR.",
+        "ABHA Login खोलें → ABHA/मोबाइल दर्ज करें → OTP से प्रवेश → स्वास्थ्य रिकॉर्ड देखें/साझा करें।": "Open ABHA Login → enter ABHA/mobile → sign in with OTP → view/share health records.",
+        "ABHA लॉगिन": "ABHA Login",
+        "कृपया अपना नाम, स्टार रेटिंग और फ़ीडबैक दर्ज करें (मोबाइल नंबर एवं ईमेल वैकल्पिक हैं)।": "Please enter your name, star rating and feedback (mobile number and email are optional).",
+        "सुरक्षा चेतावनी: यहाँ आधार नंबर, बैंक खाता/कार्ड विवरण, पासवर्ड, OTP या अन्य गोपनीय जानकारी बिल्कुल न लिखें।\n            आवेदन या भुगतान इस फ़ॉर्म से न करें।": "Security warning: Never enter Aadhaar number, bank account/card details, passwords, OTP or other confidential information here.\n            Do not submit applications or payments through this form.",
+        "पोर्टल नीति": "Portal Policy",
+        "— समग्र ID, e-KYC, परिवार विभाजन, सुधार और डिवाइस पंजीकरण।": "— Samagra ID, e-KYC, Family Partition, corrections and device registration.",
+        "— संबल पंजीयन, अनुग्रह सहायता, कर्मकार मंडल सेवाएँ।": "— Sambal registration, Ex-Gratia Assistance and Karmakar Board services.",
+        "— NFSA पात्रता पर्ची, e-PoS, राशन वितरण।": "— NFSA Eligibility Slip, e-PoS and ration distribution.",
+        "— जन्म-मृत्यु पंजीयन, संशोधन अधिनियम 2026, विवाह पंजीयन।": "— Birth and death registration, Amendment Act 2026, Marriage Registration.",
+        "— SBM-G, e-GramSwaraj, पंचायत दर्पण, DSC/Java टूल, कर भुगतान।": "— SBM-G, e-GramSwaraj, Panchayat Darpan, DSC/Java tools and tax payment.",
+        "राजस्व विभाग (भू-संसाधन)": "Revenue Department (Land Resources)",
+        "12. राजस्व विभाग (भू-संसाधन)": "12. Revenue Department (Land Resources)",
+        "12. 🏛️ राजस्व विभाग (भू-संसाधन)": "12. 🏛️ Revenue Department (Land Resources)",
+        "— MP Bhulekh, खसरा/खाता विवरण, RCMS, न्यायालय प्रकरण व लेन-देन।": "— MP Bhulekh, Khasra/Khata details, RCMS, Civil Court Cases and transactions.",
+        "MP Bhulekh / भू-संसाधन प्रबंधन पोर्टल — भूखंड विवरण, आबादी अधिकार, स्कैन दस्तावेज़, RCMS आदेश, न्यायालय प्रकरण व ट्रांज़ैक्शन विवरण।": "MP Bhulekh / Land Resource Management Portal — parcel details, habitation rights, scanned documents, RCMS orders, Civil Court Cases and transaction details.",
+        "राजस्व विभाग खोलें »": "Open Revenue Department »",
+        "जिनका अभी UDID पंजीयन नहीं हुआ है या नया आवेदन करना है।": "Those who have not yet registered for UDID or wish to apply afresh.",
+        "वैध ड्राइविंग लाइसेंस वाले नागरिक जिनके पास आधार-OTP विकल्प उपलब्ध नहीं है।": "Citizens with a valid driving licence who do not have the Aadhaar-OTP option.",
+        "ℹ️ नोट: MP Bhulekh WebGIS 2.0 सुरक्षा कारणों से सीधे आंतरिक पेज नहीं खोलता। ये लिंक आधिकारिक पोर्टल खोलते हैं; होम दिखे तो संबंधित सेवा (भू-अभिलेख, RCMS आदि) का टाइल चुनें और 'हाँ' दबाएँ।": "ℹ️ Note: MP Bhulekh WebGIS 2.0 does not open internal pages directly for security reasons. These links open the official portal; if the home page appears, select the relevant service tile (Bhu-Abhilekh, RCMS, etc.) and press 'Yes'.",
+        "1. ई-श्रम पंजीयन, UAN एवं कार्ड डाउनलोड": "1. e-Shram Registration, UAN and Card Download",
+        "सेवाएँ: पंजीयन, UAN/कार्ड डाउनलोड, आधार/व्यक्तिगत जानकारी, मोबाइल नंबर व व्यवसाय/कार्य विवरण अपडेट।": "Services: Registration, UAN/card download, Aadhaar/personal details, mobile number and occupation/work details update.",
+        "पात्रता: असंगठित क्षेत्र के 16–59 वर्ष के श्रमिक। दस्तावेज: आधार, मोबाइल, फोटो, व्यवसाय व बैंक विवरण।": "Eligibility: Unorganised sector workers aged 16–59. Documents: Aadhaar, mobile, photo, occupation and bank details.",
+        "प्रक्रिया: register.eshram.gov.in पर OTP से पंजीयन → UAN/कार्ड डाउनलोड → ऑनलाइन प्रोफाइल अपडेट।": "Process: Register with OTP at register.eshram.gov.in → download UAN/card → update profile online.",
+        "🗳️ SIR 2026 — मतदाता सूची शुद्धिकरण एवं अद्यतन": "🗳️ SIR 2026 — Electoral Roll Revision and Updation",
+        "मतदाता सूची को शुद्ध एवं अद्यतन करना तथा पात्र मतदाताओं के नाम जोड़ना और अपात्र या डुप्लीकेट नामों को हटाना।": "Revise and update the electoral roll by adding eligible voters and removing ineligible or duplicate names.",
+        "— myAadhaar/eAadhaar, VID, DBT/BASE, PAN, वोटर, GeM व आधार ऐप्स।": "— myAadhaar/eAadhaar, VID, DBT/BASE, PAN, voter, GeM and Aadhaar apps.",
+        "myAadhaar लॉगिन, eAadhaar डाउनलोड, VID, DBT/BASE, PAN/e-PAN, वोटर कार्ड, डिजिलॉकर, GeM व आधार ऐप्स।": "myAadhaar login, eAadhaar download, VID, DBT/BASE, PAN/e-PAN, voter card, DigiLocker, GeM and Aadhaar apps.",
+        "अक्सर पूछे जाने वाले प्रश्न (FAQ)": "Frequently Asked Questions (FAQ)",
+        "jpthikri.online क्या है और यह किस उद्देश्य से बनाया गया है?": "What is jpthikri.online and why was it created?",
+        "यह कार्यालय जनपद पंचायत ठीकरी, जिला बड़वानी (म.प्र.) से जुड़ा एक समेकित नागरिक एवं विभागीय पोर्टल (अशासकीय / सुगमकर्ता मंच) है। इसे दैनिक कार्यकुशलता और नागरिक सुविधा के लिए तैयार किया गया है, ताकि सभी शासकीय पोर्टल, PDF आवेदन पत्र और विभागीय निर्देश एक ही स्थान पर आसानी से मिल सकें।": "It is an integrated citizen and departmental portal (non-governmental / facilitation platform) linked to the Office of Janpad Panchayat Thikri, District Barwani (M.P.). It was created for daily efficiency and citizen convenience so that all government portals, PDF application forms and departmental instructions are easily available in one place.",
+        "क्या यह वेबसाइट जनपद पंचायत ठीकरी की आधिकारिक (Official) सरकारी वेबसाइट है?": "Is this website the official government website of Janpad Panchayat Thikri?",
+        "नहीं। पोर्टल पर स्पष्ट अस्वीकरण (Disclaimer) दिया गया है कि यह कोई आधिकारिक सरकारी वेबसाइट नहीं है, बल्कि कार्यालयीन उपयोग व जनसुविधा के लिए तैयार सुगमकर्ता मंच है।": "No. The portal carries a clear disclaimer that it is not an official government website; it is a facilitation platform prepared for office use and public convenience.",
+        "पोर्टल में भाषा और अन्य सामान्य सुविधाएँ उपलब्ध हैं?": "Which language and other common facilities are available on the portal?",
+        "पोर्टल में हिंदी (डिफ़ॉल्ट) और अंग्रेज़ी भाषा विकल्प, वर्तमान दिनांक व समय, नेविगेशन मेन्यू (होम एवं 10 विभाग) और Google Maps लोकेशन लिंक उपलब्ध है।": "The portal offers Hindi (default) and English language options, current date and time, a navigation menu (Home and 10 departments) and a Google Maps location link.",
+        "जनपद पंचायत ठीकरी के भौगोलिक, प्रशासनिक और अवसंरचनात्मक आँकड़े क्या हैं?": "What are the geographical, administrative and infrastructure figures of Janpad Panchayat Thikri?",
+        "पोर्टल के अनुसार विकासखण्ड ठीकरी का विवरण इस प्रकार है:\nजिला: बड़वानी (म.प्र.)\nविकासखण्ड का नाम: ठीकरी\nतहसील का नाम: ठीकरी / अंजड़\nविधानसभा का नाम: राजपुर\nकुल क्षेत्रफल: 581 वर्ग किमी.\nग्राम पंचायतें: 56\nआबाद ग्राम: 91 | वीरान ग्राम: 07 | ग्राम सभाएँ: 91\nप्राथमिक शालाएँ: 222 | माध्यमिक शालाएँ: 101 | आंगनवाड़ी केंद्र: 224\nसाप्ताहिक बाजार: 4\nप्रमुख फसलें: ज्वार, मक्का, कपास, गेहूँ, सोयाबीन, केला, गन्ना": "According to the portal, details of the Thikri development block are as follows:\nDistrict: Barwani (M.P.)\nDevelopment block name: Thikri\nTehsil name: Thikri / Anjad\nAssembly constituency name: Rajpur\nTotal area: 581 sq km\nGram Panchayats: 56\nInhabited villages: 91 | Uninhabited villages: 07 | Gram Sabhas: 91\nPrimary schools: 222 | Middle schools: 101 | Anganwadi centres: 224\nWeekly markets: 4\nMajor crops: Jowar, maize, cotton, wheat, soybean, banana, sugarcane",
+        "पोर्टल पर उल्लिखित जनप्रतिनिधि और प्रशासनिक पदाधिकारी कौन हैं?": "Which elected representatives and administrative officials are mentioned on the portal?",
+        "पोर्टल के अनुसार:\nसांसद: श्री गजेन्द्रसिंह पटेल\nविधायक: श्री बाला बच्चन\nजनपद अध्यक्ष: श्री मनोहरसिंह आवास्या\nजनपद उपाध्यक्ष: श्री सुरेश धनगर\nमुख्य कार्यपालन अधिकारी (CEO): श्रीमती शचि जैन": "According to the portal:\nMP: Shri Gajendrasingh Patel\nMLA: Shri Bala Bachchan\nJanpad President: Shri Manoharsingh Awasya\nJanpad Vice-President: Shri Suresh Dhangar\nChief Executive Officer (CEO): Smt. Shachi Jain",
+        "जनपद पंचायत ठीकरी कार्यालय का पता, दूरभाष क्रमांक और लोकेशन क्या है?": "What is the address, phone number and location of the Janpad Panchayat Thikri office?",
+        "पता: कार्यालय जनपद पंचायत ठीकरी, ए.बी. रोड / तहसील मार्ग, ठीकरी, जिला बड़वानी (मध्यप्रदेश) — पिन कोड: 451660\nदूरभाष क्रमांक: 07284-267244\nनिर्देशांक (Coordinates): 22.0706888° N, 75.394714° E (Google Maps लोकेशन लिंक भी उपलब्ध है)": "Address: Office of Janpad Panchayat Thikri, A.B. Road / Tehsil Road, Thikri, District Barwani (Madhya Pradesh) — PIN code: 451660\nPhone number: 07284-267244\nCoordinates: 22.0706888° N, 75.394714° E (a Google Maps location link is also available)",
+        "पोर्टल पर कौन-कौन सी प्रशासनिक और संपर्क सूचियाँ (PDF) दी गई हैं?": "Which administrative and contact lists (PDF) are provided on the portal?",
+        "प्रशासनिक अभिलेख, कलस्टर एवं संपर्क सूचियाँ खंड में निम्नलिखित 5 सूचियाँ उपलब्ध हैं:\nकलस्टर एवं ग्राम पंचायतों की जानकारी (5 कलस्टर PDF)\nग्राम पंचायतों की ग्रामों की सूची (56 पं. / 91 ग्राम PDF)\nजनपद सदस्य सूची (PDF)\nग्राम पंचायत LGD व NIC कोड सूची (प्रारूप-1 PDF)\nसरपंच, सचिव व GRS संपर्क सूची 2026 (PDF)": "The Administrative Records, Clusters and Contact Lists section provides the following 5 lists:\nInformation on clusters and gram panchayats (5 cluster PDF)\nList of villages of gram panchayats (56 panchayats / 91 villages PDF)\nJanpad member list (PDF)\nGram Panchayat LGD and NIC code list (Form-1 PDF)\nSarpanch, Secretary and GRS contact list 2026 (PDF)",
+        "1. समग्र पोर्टल (Samagra Portal) और 10. Samagra Portal 2.0 में क्या-क्या सुविधाएँ हैं?": "What facilities are available in 1. Samagra Portal and 10. Samagra Portal 2.0?",
+        "समग्र पोर्टल: समग्र नागरिक पोर्टल (samagra.gov.in), SPR लॉगिन, आधार e-KYC, आधार डी-लिंक, परिवार विभाजन, नाम/जन्मतिथि/वैवाहिक सुधार और अनुरोध ट्रैकिंग से जुड़ी सुविधाएँ।\nSamagra Portal 2.0: मध्यप्रदेश शासन समग्र सामाजिक सुरक्षा मिशन का नवीन वेब होम पोर्टल, डैशबोर्ड, परिपत्र, नागरिक सेवाएँ, समग्र वेब होम, Device Registration और PDF Utility Download।": "Samagra Portal: Facilities related to the Samagra citizen portal (samagra.gov.in), SPR login, Aadhaar e-KYC, Aadhaar delink, family separation, name/date of birth/marital status correction and request tracking.\nSamagra Portal 2.0: New web home portal of the Madhya Pradesh Government Samagra Social Security Mission, dashboard, circulars, citizen services, Samagra web home, Device Registration and PDF Utility Download.",
+        "2. सामाजिक न्याय एवं दिव्यांगजन सशक्तिकरण विभाग में कौन-सी योजनाएँ व पोर्टल शामिल हैं?": "Which schemes and portals are included in 2. Department of Social Justice and Empowerment for Divyangjan?",
+        "इस विभाग में 12 सामाजिक सुरक्षा पेंशन योजनाएँ (होम पेज, ई-पेमेंट / DBT व समग्र पेंशन पोर्टल), पेंशन पासबुक व स्थिति ट्रैकिंग, Social Security User ID, स्पर्श पोर्टल (SPARSH — पेंशन डेटा प्रबंधन, तकनीकी सहायता, पासवर्ड रीसेट, डेटा शिफ्टिंग व मॉनिटरिंग), दिव्यांगजन UDID पंजीयन, राष्ट्रीय परिवार सहायता योजना (NFBS — 18 से 59 वर्ष आयु वर्ग के कमाऊ सदस्य की मृत्यु पर सहायता) तथा कन्या/कल्याणी (₹20,000)/निःशक्त विवाह (Vivah Portal) योजनाएँ शामिल हैं।": "This department includes 12 social security pension schemes (home page, e-payment / DBT and Samagra pension portal), pension passbook and status tracking, Social Security User ID, SPARSH portal (SPARSH — pension data management, technical support, password reset, data shifting and monitoring), UDID registration for persons with disabilities, National Family Benefit Scheme (NFBS — assistance on death of an earning member aged 18 to 59 years), and Kanya/Kalyani (₹20,000) / Divyang marriage (Vivah Portal) schemes.",
+        "3. श्रम विभाग एवं संबल 2.0 में किस प्रकार की सेवाएँ मिलती हैं?": "What types of services are available in 3. Labour Department and Sambal 2.0?",
+        "इसमें मुख्यमंत्री जन कल्याण (संबल 2.0) नवीन पंजीयन, कार्ड निरस्तीकरण व अपील फॉर्म, मृत्यु/दुर्घटना/दिव्यांगता अनुग्रह सहायता तथा भवन संनिर्माण कर्मकार मंडल की योजनाओं से संबंधित सेवाएँ दी गई हैं।": "It includes services related to Chief Minister Jan Kalyan (Sambal 2.0) new registration, card cancellation and appeal forms, death/accident/disability ex-gratia assistance and schemes of the Building and Other Construction Workers Welfare Board.",
+        "4. खाद्य, नागरिक आपूर्ति एवं राशन मित्र अनुभाग में क्या-क्या जानकारी है?": "What information is available in 4. Food, Civil Supplies and Ration Mitra section?",
+        "इसमें M-Ration Mitra पोर्टल, NFSA की 25 पात्र श्रेणियाँ, पात्रता पर्ची डुप्लिकेट डाउनलोड, जोड़े/हटाए गए सदस्यों की रिपोर्ट और e-PoS राशन वितरण (RC Details) से संबंधित विकल्प उपलब्ध हैं।": "It includes options related to the M-Ration Mitra portal, 25 eligible categories under NFSA, duplicate eligibility certificate download, report of added/removed members and e-PoS ration distribution (RC Details).",
+        "5. जिला योजना एवं सांख्यिकी विभाग में कौन-सी सेवाएँ उपलब्ध हैं?": "Which services are available in 5. District Planning and Statistics Department?",
+        "इसमें CRS ORGI जन्म-मृत्यु पंजीयन पोर्टल, जन्म-मृत्यु पंजीयन संशोधन अधिनियम 2026 (01.10.2026 से प्रभावी) से जुड़ी सक्षम प्राधिकारी तालिका, धारा 13(2) अनुज्ञा प्रारूप और विवाह पंजीयन सेवाएँ शामिल हैं।": "It includes the CRS ORGI birth-death registration portal, a table of competent authorities related to the Births and Deaths Registration (Amendment) Act 2026 (effective from 01.10.2026), Section 13(2) permission form and marriage registration services.",
+        "6. पंचायत एवं ग्रामीण विकास विभाग में किन पोर्टलों व कार्यों के लिंक हैं?": "Which portals and works are linked in 6. Panchayat and Rural Development Department?",
+        "इसमें स्वच्छ भारत मिशन (SBM-G Phase II), e-GramSwaraj पोर्टल, MP Panchayat Darpan (Citizen, निर्माण दर्पण, EPO, Work Progress, Vendor Payment), पंचायत दर्पण त्वरित लिंक और ग्राम पंचायत नागरिक डिजिटल सेवाएँ शामिल हैं।": "It includes Swachh Bharat Mission (SBM-G Phase II), the e-GramSwaraj portal, MP Panchayat Darpan (Citizen, Construction Mirror, EPO, Work Progress, Vendor Payment), quick links of Panchayat Darpan and gram panchayat citizen digital services.",
+        "7. लोक स्वास्थ्य एवं आयुष्मान भारत विभाग में क्या सुविधाएँ दी गई हैं?": "What facilities are provided in 7. Public Health and Ayushman Bharat Department?",
+        "इसमें आयुष्मान भारत (PM-JAY / निरामयम म.प्र.) के अंतर्गत ₹5 लाख तक निःशुल्क उपचार, NHA पोर्टल, ग्राम पंचायतवार पात्रता सूची और वयो वंदना (70+ वर्ष) कार्ड से जुड़े निर्देश शामिल हैं।": "It includes free treatment up to ₹5 lakh under Ayushman Bharat (PM-JAY / Niramayam M.P.), the NHA portal, a gram-panchayat-wise eligibility list and instructions related to the Vayo Vandana (70+ years) card.",
+        "8. म.प्र. ई-जिला (लोक सेवा) पोर्टल और 9. महिला एवं बाल विकास विभाग में क्या-क्या है?": "What is available in 8. M.P. e-District (Public Services) portal and 9. Women and Child Development Department?",
+        "म.प्र. ई-जिला (लोक सेवा) पोर्टल: आय, स्थानीय निवासी एवं जाति प्रमाण पत्र सेवाएँ, ई-जिला लॉगिन, आवेदन स्थिति ट्रैकिंग, डिजिटल हस्ताक्षरित प्रमाण पत्र डाउनलोड और Java Setting मैनुअल।\nमहिला एवं बाल विकास विभाग: मुख्यमंत्री लाड़ली बहना योजना (₹1,500/- प्रतिमाह) का मुख्य पोर्टल, आवेदन एवं किस्त भुगतान स्थिति जाँच, पात्रता/अपात्रता नियम और आवश्यक दस्तावेज।": "M.P. e-District (Public Services) Portal: Income, local resident and caste certificate services, e-District login, application status tracking, digitally signed certificate download and Java Setting manual.\nWomen and Child Development Department: Main portal of the Mukhyamantri Ladli Bahna Yojana (₹1,500/- per month), application and instalment payment status check, eligibility/ineligibility rules and required documents.",
     };
 
     const sortedTranslationEntries = Object.entries(exactTranslationMap).sort((a, b) => b[0].length - a[0].length);
@@ -4616,8 +6118,12 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
     }
     var ui = currentLang === 'en' ? UI.en : UI.hi;
     el.textContent = (counterState.localOnly ? ui.counterLocal : ui.counterPrefix) + ' ';
+    var value = counterState.value;
+    if (!counterState.localOnly && (!Number.isFinite(value) || value < 1)) {
+      value = parseInt(store.get(CONFIG.keys.high) || '0', 10) || 1;
+    }
     var strong = document.createElement('strong');
-    strong.textContent = (counterState.value || 0).toLocaleString('en-IN');
+    strong.textContent = value.toLocaleString('en-IN');
     el.appendChild(strong);
     if (counterState.stale) {
       var small = document.createElement('small');
@@ -4649,11 +6155,12 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
   function initCounter() {
     renderCounterFromState();
     var cached = parseInt(store.get(CONFIG.keys.cache) || '0', 10) || 0;
+    var high = parseInt(store.get(CONFIG.keys.high) || '0', 10) || cached;
     var urls = CONFIG.counterAPIs.slice();
     function next() {
       if (!urls.length) {
-        if (cached > 0) {
-          counterState = { value: cached, localOnly: false, stale: true, loading: false };
+        if (high > 0) {
+          counterState = { value: high, localOnly: false, stale: true, loading: false };
         } else {
           var local = (parseInt(store.get(CONFIG.keys.offline) || '0', 10) || 0) + 1;
           store.set(CONFIG.keys.offline, local);
@@ -4664,8 +6171,10 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
       }
       var url = urls.shift();
       fetchCounter(url).then(function (value) {
-        store.set(CONFIG.keys.cache, value);
-        counterState = { value: value, localOnly: false, stale: false, loading: false };
+        high = Math.max(high, value);
+        store.set(CONFIG.keys.cache, high);
+        store.set(CONFIG.keys.high, high);
+        counterState = { value: high, localOnly: false, stale: value < high, loading: false };
         renderCounterFromState();
       }).catch(next);
     }
@@ -4688,6 +6197,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
   }
   function applyLanguageDOM(lang) {
     currentLang = lang;
+    safe('whatsNew', function () { if (window.renderWhatsNew) window.renderWhatsNew(); });
     document.documentElement.lang = lang;
     setI18nNodes(lang);
     document.title = (UI[lang] && UI[lang].docTitle) ||
@@ -5043,6 +6553,221 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
   window.closePolicyModal = closePolicyModal;
   window.openPolicyDetail = openPolicyDetail;
   window.downloadPortalHtml = downloadPortalHtml;
+
+  /* ----------------------- Rotating What's New ------------------------ */
+  (function () {
+    var NEWS = [
+      { hi: "ई-श्रम पंजीयन, UAN और कार्ड डाउनलोड का कार्ड अब छोटा और स्पष्ट।", en: "The e-Shram registration, UAN and card download card is now shorter and clearer." },
+      { hi: "myAadhaar लॉगिन का सीधा लिंक जोड़ा गया।", en: "A direct myAadhaar login link has been added." },
+      { hi: "SIR 2026 मतदाता सूची शुद्धिकरण का अलग अनुभाग।", en: "A separate SIR 2026 electoral roll revision section." },
+      { hi: "अभिगम्यता विकल्प अब दाएँ नीचे Ctrl+F2 से खुलते हैं।", en: "Accessibility options now open from the bottom-right with Ctrl+F2." },
+      { hi: "लाड़ली लक्ष्मी योजना की पात्रता, लाभ, दस्तावेज़ और प्रक्रिया जोड़ी गई।", en: "Ladli Laxmi scheme eligibility, benefits, documents and process added." },
+      { hi: "राजस्व विभाग में MP Bhulekh का आधिकारिक लिंक सरल किया गया।", en: "The official MP Bhulekh link in the Revenue department has been simplified." },
+      { hi: "फ़ुटर में अक्सर पूछे जाने वाले प्रश्न (FAQ) जोड़े गए।", en: "Frequently Asked Questions (FAQ) have been added to the footer." }
+    ];
+    var idx = 0, timer = null, DURATION = 9500;
+    var bars = $$('.whats-new-ticker');
+    function renderWhatsNew() {
+      if (!NEWS.length) return;
+      var item = NEWS[idx % NEWS.length];
+      var text = currentLang === 'en' ? item.en : item.hi;
+      bars.forEach(function (bar) {
+        var vp = $('.wn-viewport', bar), n = $('.wn-text', bar);
+        if (!vp || !n) return;
+        n.textContent = text;
+        var travel = vp.clientWidth + n.offsetWidth + 8;
+        n.style.setProperty('--wn-travel', travel + 'px');
+        n.classList.remove('scrolling');
+        void n.offsetWidth;
+        n.classList.add('scrolling');
+      });
+      $$('.wn-count').forEach(function (n) {
+        n.textContent = ((idx % NEWS.length) + 1) + '/' + NEWS.length;
+      });
+      $$('[data-wn-prev]').forEach(function (b) {
+        var label = currentLang === 'en' ? 'Previous update' : 'पिछली समाचार';
+        b.setAttribute('aria-label', label); b.title = label;
+      });
+      $$('[data-wn-next]').forEach(function (b) {
+        var label = currentLang === 'en' ? 'Next update' : 'अगली समाचार';
+        b.setAttribute('aria-label', label); b.title = label;
+      });
+    }
+    function scheduleAuto() {
+      if (timer) window.clearInterval(timer);
+      timer = window.setInterval(function () { stepWhatsNew(1); }, DURATION);
+    }
+    function stepWhatsNew(delta) {
+      if (!NEWS.length) return;
+      idx = (idx + delta + NEWS.length) % NEWS.length;
+      renderWhatsNew();
+      scheduleAuto();
+    }
+    if (!bars.length) return;
+    window.renderWhatsNew = renderWhatsNew;
+    window.stepWhatsNew = stepWhatsNew;
+    $$('[data-wn-prev]').forEach(function (b) {
+      b.addEventListener('click', function () { stepWhatsNew(-1); });
+    });
+    $$('[data-wn-next]').forEach(function (b) {
+      b.addEventListener('click', function () { stepWhatsNew(1); });
+    });
+    renderWhatsNew();
+    scheduleAuto();
+    window.addEventListener('resize', function () {
+      safe('tickerResize', renderWhatsNew);
+    }, { passive:true });
+  })();
+
+  /* ---------------- Accessibility widget (pill + side text) ------------ */
+  (function () {
+    var AKEY = 'jpthikri_a11y_v3';
+    var defaults = { spacing:false, lineHeight:false, dyslexia:false, adhd:false,
+      saturation:false, dark:false, invert:false, highlightLinks:false,
+      bigCursor:false, pauseAnim:false, hideImages:false };
+    var prefs = {}, fontScale = 100;
+    try {
+      var saved = JSON.parse(localStorage.getItem(AKEY) || '{}') || {};
+      Object.keys(defaults).forEach(function (k) { prefs[k] = (k in saved) ? saved[k] : defaults[k]; });
+      fontScale = Number(saved.fontScale) || 100;
+    } catch (e) {
+      prefs = {}; Object.keys(defaults).forEach(function (k) { prefs[k] = defaults[k]; });
+    }
+
+    var floating = $('#floatingControls'), trigger = $('#a11yTrigger'), panel = $('#a11yPanel'),
+        closeBtn = $('#a11yClose'), arrow = $('#scrollTopBtn'), guide = $('#adhd-guide');
+    var ttsActive = false;
+
+    function save() {
+      var out = {}; Object.keys(prefs).forEach(function (k) { out[k] = prefs[k]; });
+      out.fontScale = fontScale;
+      try { localStorage.setItem(AKEY, JSON.stringify(out)); } catch (e) {}
+    }
+    function applyFontScale() {
+      fontScale = Math.max(70, Math.min(140, Number(fontScale) || 100));
+      document.documentElement.style.fontSize = fontScale + '%';
+      document.body.style.zoom = fontScale === 100 ? '' : String(fontScale / 100);
+      var bigger = $('#btn-bigger'), smaller = $('#btn-smaller');
+      if (bigger) {
+        bigger.classList.toggle('active', fontScale > 100);
+        bigger.classList.toggle('disabled', fontScale >= 140);
+      }
+      if (smaller) {
+        smaller.classList.toggle('active', fontScale < 100);
+        smaller.classList.toggle('disabled', fontScale <= 70);
+      }
+      safe('navMetrics', syncStickyNavMetrics);
+    }
+    function apply() {
+      var b = document.body;
+      b.classList.toggle('a11y-spacing', !!prefs.spacing);
+      b.classList.toggle('a11y-line-height', !!prefs.lineHeight);
+      b.classList.toggle('a11y-dyslexia', !!prefs.dyslexia);
+      b.classList.toggle('a11y-adhd', !!prefs.adhd);
+      b.classList.toggle('a11y-saturation', !!prefs.saturation);
+      b.classList.toggle('a11y-dark', !!prefs.dark);
+      b.classList.toggle('a11y-invert', !!prefs.invert);
+      b.classList.toggle('a11y-highlight-links', !!prefs.highlightLinks);
+      b.classList.toggle('a11y-big-cursor', !!prefs.bigCursor);
+      b.classList.toggle('a11y-pause-anim', !!prefs.pauseAnim);
+      b.classList.toggle('a11y-hide-images', !!prefs.hideImages);
+      $$('#a11yPanel .a11y-card[data-pref]').forEach(function (card) {
+        card.classList.toggle('active', !!prefs[card.getAttribute('data-pref')]);
+      });
+      var tts = $('#btn-tts'); if (tts) tts.classList.toggle('active', ttsActive);
+      applyFontScale();
+    }
+    function openPanel() {
+      if (!panel) return;
+      if (trigger) {
+        trigger.classList.remove('expanded');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+      if (floating) floating.style.display = 'none';
+      panel.classList.add('open');
+      panel.setAttribute('aria-hidden', 'false');
+    }
+    function closePanel() {
+      if (!panel) return;
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden', 'true');
+      if (trigger) {
+        trigger.classList.remove('expanded');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+      if (floating) floating.style.display = 'flex';
+    }
+
+    if (trigger) trigger.addEventListener('click', function () {
+      if (!trigger.classList.contains('expanded')) trigger.classList.add('expanded');
+      else openPanel();
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closePanel);
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey && e.key === 'F2') {
+        e.preventDefault();
+        if (panel && panel.classList.contains('open')) closePanel(); else openPanel();
+      } else if (e.key === 'Escape') closePanel();
+    });
+
+    $$('#a11yPanel .a11y-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        if (card.hasAttribute('data-font')) {
+          var step = parseInt(card.getAttribute('data-font'), 10) || 0;
+          fontScale = Math.max(70, Math.min(140, fontScale + step * 10));
+          save(); applyFontScale();
+          return;
+        }
+        if (card.id === 'btn-tts') {
+          if (!('speechSynthesis' in window)) return;
+          if (ttsActive) { window.speechSynthesis.cancel(); ttsActive = false; card.classList.remove('active'); return; }
+          var clone = document.body.cloneNode(true);
+          ['#a11yPanel', '#floatingControls', '#adhd-guide'].forEach(function (sel) {
+            var el = clone.querySelector(sel); if (el) el.remove();
+          });
+          var text = (clone.innerText || '').replace(/\s+/g, ' ').slice(0, 3500);
+          if (!text) return;
+          var u = new SpeechSynthesisUtterance(text);
+          u.lang = currentLang === 'en' ? 'en-IN' : 'hi-IN';
+          u.rate = 0.92;
+          u.onend = function () { ttsActive = false; card.classList.remove('active'); };
+          u.onerror = function () { ttsActive = false; card.classList.remove('active'); };
+          window.speechSynthesis.speak(u);
+          ttsActive = true; card.classList.add('active');
+          return;
+        }
+        var key = card.getAttribute('data-pref');
+        if (!key) return;
+        prefs[key] = !prefs[key];
+        save(); apply();
+      });
+    });
+
+    var resetBtn = $('[data-reset]', panel);
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      prefs = {}; Object.keys(defaults).forEach(function (x) { prefs[x] = defaults[x]; });
+      fontScale = 100; ttsActive = false;
+      document.body.className = '';
+      document.body.style.zoom = '';
+      document.body.style.filter = '';
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      save(); apply();
+    });
+
+    if (arrow) {
+      function handleScrollVisibility() {
+        arrow.classList.toggle('visible', (window.pageYOffset || document.documentElement.scrollTop) > 120);
+      }
+      window.addEventListener('scroll', handleScrollVisibility, { passive:true });
+      handleScrollVisibility();
+      arrow.addEventListener('click', function () { window.scrollTo({ top:0, behavior:'smooth' }); });
+    }
+    document.addEventListener('mousemove', function (e) {
+      if (guide && document.body.classList.contains('a11y-adhd')) guide.style.top = e.clientY + 'px';
+    }, { passive:true });
+
+    apply();
+  })();
 })();
 </script>
 
