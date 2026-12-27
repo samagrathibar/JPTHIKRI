@@ -5059,7 +5059,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
      *     total bigint not null default 0,                               *
      *     updated_at timestamptz not null default now()                  *
      *   );                                                               *
-     *   insert into public.visitor_counter (id, total) values (1, 526)   *
+     *   insert into public.visitor_counter (id, total) values (1, 821)   *
      *   on conflict (id) do nothing;                                     *
      *                                                                    *
      *   create or replace function public.increment_visit(p_id int)      *
@@ -5076,7 +5076,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
      *   grant execute on function public.increment_visit(int) to anon;   *
      *                                                                    *
      * Then paste your project URL + anon public key below.               *
-     * (Base row is 526, so the first counted visit displays 527.)        *
+     * (Base row is 821, so the next counted visit displays 822.)         *
      * ------------------------------------------------------------------ */
     supabase: {
       url: 'https://vltgpkvooxhyheeqfjzw.supabase.co',
@@ -5084,7 +5084,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
       table: 'visitor_counter',
       rowId: 1
     },
-    counter: { seed: 527 },
+    counter: { seed: 821 },
     keys: {
       lang: 'jpthikri_lang', cache: 'jpthikri_global_visits_cache',
       high: 'jpthikri_global_visits_high',
@@ -6594,7 +6594,7 @@ body.nic-high-contrast .footer-disclaimer, body.nic-high-contrast .footer-policy
 
   /* ------------------------ Visitor counter ---------------------------
    * Supabase-backed shared counter with offline-first behaviour:
-   *   - baseline 527, shared by every device (atomic Postgres function)
+   *   - baseline 821, shared by every device (atomic Postgres function)
    *   - one browser is counted only once; refresh never adds a visit
    *   - the last known total is cached, so offline shows it instead of 0
    *   - the displayed number never decreases on any code path
